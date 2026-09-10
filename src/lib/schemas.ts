@@ -227,7 +227,7 @@ export const bookSchemas = [
     '@context': 'https://schema.org',
     '@type': 'Book',
     '@id': 'https://propel-lab.co.jp/#book-llmo',
-    name: 'なぜあなたのサイトはChatGPTに無視されるのか: LLMO実践ガイド',
+    name: 'LLMO実践ガイド ― なぜChatGPTはあなたのサイトを無視するのか',
     alternateName: 'Why ChatGPT Ignores Your Website: The LLMO Practical Guide',
     author: { '@type': 'Person', name: 'ken imoto' },
     publisher: { '@type': 'Organization', name: 'Propel-Lab' },

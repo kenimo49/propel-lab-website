@@ -41,4 +41,4 @@ title: 会社概要 — 合同会社 Propel-Lab
 - [note](https://note.com/kenimo49)
 - [X](https://x.com/kenimo49)
 - [YouTube](https://youtube.com/@Yureru-s4n)
-- [Kindle](https://www.amazon.co.jp/stores/author/B0GQNPRCGF)
+- [著書](https://kenimoto.dev/ja/books/)

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 test.describe('/services サービスハブ', () => {
   test('ページが表示され、3 Tier の価格が明示されている', async ({ page }) => {
     await page.goto(url('/services/'));
-    await expect(page.locator('h1')).toContainText('ご依頼いただけるサービス');
+    await expect(page.locator('h1')).toContainText('サービス・教材');
     const body = await page.locator('body').textContent();
     expect(body).toContain('無料');
     expect(body).toContain('¥98,000');
@@ -30,6 +30,7 @@ test.describe('/services サービスハブ', () => {
     const text = await res.text();
     expect(text).toContain('LLMO診断レポート');
     expect(text).toContain('¥98,000');
+    expect(text).toContain('LearningMate');
   });
 });
 
@@ -85,10 +86,10 @@ test.describe('/llmo-audit 診断LP', () => {
 });
 
 test.describe('サービス導線', () => {
-  test('ヘッダーに「ご依頼」ナビがある', async ({ page }) => {
+  test('ヘッダーに「サービス・教材」ナビがある', async ({ page }) => {
     await page.goto(url('/'));
     const nav = page.locator('header a[href$="/services/"]').first();
-    await expect(nav).toHaveText('ご依頼');
+    await expect(nav).toHaveText('サービス・教材');
   });
 
   test('llms.txt にサービス導線が含まれる', async ({ request }) => {

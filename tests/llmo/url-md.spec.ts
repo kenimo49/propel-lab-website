@@ -17,7 +17,9 @@ test.describe('URL.md パターン', () => {
     const contentType = res.headers()['content-type'];
     expect(contentType).toContain('text/markdown');
     const text = await res.text();
-    expect(text).toContain('LearningMate');
+    // 6/30 の整理で /products/ は自社プロジェクトのみ (LearningMate は /services.md へ)
+    expect(text).toContain('Yureru');
+    expect(text).not.toContain('LearningMate');
   });
 
   test('/faq.md がMarkdownで返る', async ({ request }) => {

@@ -25,17 +25,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     "@id": `${pageUrl}#page`,
     "url": pageUrl,
     "name": `${member.name} — 合同会社 Propel-Lab`,
-    "mainEntity": {
-      "@id": "https://propel-lab.co.jp/#founder",
-      "@type": "Person",
-      "name": member.name,
-      "alternateName": member.nameEn,
-      "jobTitle": "代表社員",
-      "email": member.email,
-      "url": pageUrl,
-      "worksFor": { "@id": "https://propel-lab.co.jp/#org" },
-      "sameAs": member.links.map((l) => l.url),
-    },
+    "mainEntity": { "@id": "https://propel-lab.co.jp/#founder" },
+    "about": { "@id": "https://propel-lab.co.jp/#founder" },
   })} />
   <Header />
   <main class="member">

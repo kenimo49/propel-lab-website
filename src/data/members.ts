@@ -25,6 +25,8 @@ export interface Member {
   slug: string;
   name: string;
   nameEn: string;
+  /** 一覧カード用の短い肩書き */
+  title: string;
   role: string;
   avatar: string;
   lead: string;
@@ -44,6 +46,7 @@ export const members: Member[] = [
     slug: 'ken-imoto',
     name: '井本 賢',
     nameEn: 'KEN IMOTO',
+    title: '代表社員',
     role: '合同会社Propel-Lab 代表社員',
     avatar: 'images/avatar.jpg',
     lead: '手放していい仕事を、AI へ。',

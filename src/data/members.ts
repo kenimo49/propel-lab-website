@@ -145,7 +145,7 @@ export const members: Member[] = [
       },
     ],
     career:
-      '九州工業大学 情報工学部を卒業。ロボットのアプリ開発（自律移動・顔認識）、SIer を経て、遠隔接客サービスのスタートアップで7年間、ビデオ通話・音声認識・RAG による自動応答を作りました。2025年に合同会社Propel-Labを設立。',
+      '九州工業大学 情報工学部を卒業。ロボットのアプリ開発（自律移動・顔認識）、SIer を経て、遠隔接客サービスのスタートアップや業務委託の仕事で、ビデオ通話・音声認識・RAG による自動応答などを作ってきました。2025年に合同会社Propel-Labを設立。',
     email: 'imoto@propel-lab.co.jp',
     links: [
       { label: 'kenimoto.dev', url: 'https://kenimoto.dev/ja/' },

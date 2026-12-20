@@ -80,10 +80,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           {member.pairs.map(({ book, product }) => (
             <div class="card">
               <a class="bk" href={book.url} {...ext}>
-                <img src={`${base}${book.image}`} alt={book.title} width="54" loading="lazy" />
+                <img src={`${base}${book.image}`} alt={book.title.replace('|', '')} width="54" height="76" loading="lazy" />
                 <div>
                   <div class="k">BOOK{book.publisher && ` ・ ${book.publisher}`}</div>
-                  <div class="t">{book.title}</div>
+                  <div class="t">{book.title.split('|').map((seg, i) => <>{i > 0 && <wbr />}{seg}</>)}</div>
                 </div>
               </a>
               <div class="via">↓ 試す</div>
@@ -101,7 +101,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     </section>
 
     <section class="foot" id="contact">
-      <div class="wrap foot-grid">
+      <div class="wrap"><div class="foot-grid">
         <div>
           <div class="lbl">CAREER</div>
           <p>{member.career}</p>
@@ -114,7 +114,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
             {member.links.map((l) => <a href={l.url} {...ext}>{l.label}</a>)}
           </div>
         </div>
-      </div>
+      </div></div>
     </section>
   </main>
   <Footer />
@@ -160,13 +160,15 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
   .pairs { padding: 80px 0 48px; }
   .pairs h2 { margin-bottom: 32px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .card { background: #fff; border: 1px solid var(--color-sand-dark); display: flex; flex-direction: column; }
   .card a { color: inherit; }
-  .bk { display: flex; gap: 12px; padding: 16px; align-items: center; border-bottom: 1px solid var(--color-sand-dark); }
-  .bk img { width: 54px; box-shadow: 0 4px 10px rgba(0, 0, 0, .15); }
+  .bk { display: flex; gap: 12px; padding: 16px; height: 108px; align-items: center; border-bottom: 1px solid var(--color-sand-dark); }
+  .bk > div { min-width: 0; }
+  .bk img { flex: none; width: 54px; height: 76px; object-fit: cover; box-shadow: 0 4px 10px rgba(0, 0, 0, .15); }
   .k { font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: .16em; color: var(--color-mid); }
-  .t { font-family: "Sora", "Noto Serif JP", sans-serif; font-weight: 600; font-size: 14px; line-height: 1.45; margin-top: 3px; }
+  .t { font-family: "Sora", "Noto Serif JP", sans-serif; font-weight: 600; font-size: 14px; line-height: 1.45; margin-top: 3px; overflow-wrap: anywhere; }
+  .bk .t { word-break: keep-all; }
   .via { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--color-gold); letter-spacing: .14em; text-align: center; padding: 6px 0; background: var(--color-sand); }
   .pd img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
   .pd > div { padding: 12px 16px 16px; }
@@ -189,8 +191,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     .lead { font-size: 20px; }
     .cycle { grid-template-columns: 1fr; gap: 36px; }
     .node:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -32px; transform: translateX(-50%); }
-    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .bk { flex-direction: column; align-items: flex-start; padding: 12px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bk { flex-direction: column; align-items: flex-start; padding: 12px; height: 164px; }
     .foot-grid { grid-template-columns: 1fr; gap: 32px; }
   }
 </style>

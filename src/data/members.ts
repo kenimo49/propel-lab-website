@@ -9,6 +9,7 @@ export interface MemberLink {
 }
 
 export interface BookProductPair {
+  /** title の | は改行してよい位置 (表示では消える) */
   book: { title: string; publisher?: string; url: string; image: string };
   product: { name: string; summary: string; url: string; image: string };
 }
@@ -91,7 +92,7 @@ export const members: Member[] = [
     pairs: [
       {
         book: {
-          title: 'ナレッジグラフ活用大全',
+          title: 'ナレッジグラフ|活用大全',
           url: 'https://kenimoto.dev/ja/books/knowledge-graph-practical-guide/',
           image: img('book-knowledge-graph.jpg'),
         },
@@ -104,7 +105,7 @@ export const members: Member[] = [
       },
       {
         book: {
-          title: 'ハーネス・エンジニアリング',
+          title: 'ハーネス・|エンジニアリング',
           url: 'https://kenimoto.dev/ja/books/harness-engineering-guide/',
           image: img('book-harness-engineering.jpg'),
         },
@@ -117,7 +118,7 @@ export const members: Member[] = [
       },
       {
         book: {
-          title: 'MCP実践セキュリティ',
+          title: 'MCP実践|セキュリティ',
           publisher: 'インプレス',
           url: 'https://kenimoto.dev/ja/books/mcp-security-practice/',
           image: img('book-mcp-security.jpg'),
@@ -131,7 +132,7 @@ export const members: Member[] = [
       },
       {
         book: {
-          title: 'AIくさい文章から脱出する技術',
+          title: 'AIくさい文章から|脱出する技術',
           url: 'https://kenimoto.dev/ja/books/ai-text-slop-escape/',
           image: img('book-ai-text-slop.jpg'),
         },

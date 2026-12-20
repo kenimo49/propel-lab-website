@@ -1,1 +1,3 @@
 mode=block
+# 名刺に載せている業務用アドレス (2026-12-20 ken 確認)。/members/ken-imoto/ の連絡先
+allow=imoto@propel-lab.co.jp

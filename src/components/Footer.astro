@@ -14,6 +14,7 @@ const labels = lang === 'en'
       home: 'Home',
       services: 'Services',
       projects: null,
+      members: null,
       company: 'About',
       contact: 'Contact',
       companyHeading: 'Company',
@@ -28,6 +29,7 @@ const labels = lang === 'en'
       services: 'サービス・教材',
       projects: '自社プロジェクト',
       company: '会社概要',
+      members: 'メンバー',
       contact: 'お問い合わせ',
       companyHeading: 'Company',
       altLang: 'English',
@@ -80,6 +82,9 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
             <li><a href={navHrefs.projects} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.projects}</a></li>
           )}
           <li><a href={navHrefs.company} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.company}</a></li>
+          {labels.members && (
+            <li><a href={`${base}members/`} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.members}</a></li>
+          )}
           <li><a href={navHrefs.contact} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.contact}</a></li>
         </ul>
       </div>

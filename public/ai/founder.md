@@ -1,57 +1,56 @@
-# Ken Imoto — Founder & CEO, Propel-Lab LLC
+# Ken Imoto — Representative, Propel-Lab LLC
 
-## Profile
+井本 賢（いもと けん）。合同会社Propel-Lab 代表社員。
 
-Ken Imoto (井本 賢) is a software engineer with 8+ years of experience and the founder of Propel-Lab LLC, an AI/LLM technology company based in Fukuoka, Japan.
+Profile page: https://propel-lab.co.jp/members/ken-imoto/
 
-## Current Focus
+## What he does
 
-- **AI Agent Design**: Multi-agent architectures, MCP (Model Context Protocol)
-- **Context Engineering**: CLAUDE.md patterns, prompt design, AI-native development
-- **LLMO (LLM Optimization)**: Making web content discoverable by AI systems (ChatGPT, Claude, Gemini, Perplexity)
-- **Real-time AI Agent Engineering**: Building autonomous AI systems for business automation
+Ken Imoto helps teams hand off the parts of their work that AI can take over, builds the tools for it, and writes up the methods as books and courses.
 
-## Career Highlights
+1. **AI automation support** — splits a team's work into what AI can take and what people keep, then builds it and hands it over.
+2. **Product development** — turns the methods in his books into tools anyone can use (most are free and open source).
+3. **Books and courses** — self-published Kindle books, a commercially published book, and a recorded course.
 
-- **8+ years** as a software engineer (Android, Web, Edge Computing, Robotics → AI/LLM)
-- **Robotics**: Former robotics engineer — Pepper × SLAM co-development with Aldebaran, live deployment at SoftBank events
-- **Multi-cloud expertise**: Managed 5 parallel projects simultaneously across AWS, Azure, and Firebase
-- **Productivity**: Achieved 300% productivity boost in TypeScript development through LLM × Context Engineering
-- **Publishing**: Kindle author of 14 books (bilingual JP/EN) on Claude Code, LLMO, Harness Engineering, and adjacent topics. See `/llms.txt` for the full catalog.
+The three are run as one loop: a book describes a method, a product makes it usable, and questions from real work decide the next book.
 
-## Published Books (selection)
+## Books and the products built from them
 
-1. **Practical Claude Code** — Context Engineering for Modern Development (Kindle EN/JP, Zenn ¥1,000)
-2. **LLMO — Three Paths for AI to Discover Your Content** (Kindle EN/JP, Zenn ¥1,980)
-3. **Harness Engineering** — design patterns for AI agent harnesses (Kindle / Zenn)
-4. **MCP Security in Practice** — Complete Guide for Production Deployment (Zenn, Free)
-5. **Claude Code QuickStart** (Zenn, Free)
+| Book | Product |
+|------|---------|
+| ナレッジグラフ活用大全 / The Practical Knowledge Graph Guide | [Fernlight-RAG-Bench-ja](https://kenimoto.dev/ja/products/fernlight-rag-bench-ja/) — Japanese RAG evaluation dataset |
+| ハーネス・エンジニアリング / Harness Engineering | [loop-dev-ops](https://kenimoto.dev/ja/products/loop-dev-ops/) — issue-driven implement → verify → PR loop |
+| MCP実践セキュリティ (Impress, 2026) | [mcp-scorecard](https://kenimoto.dev/ja/products/mcp-scorecard/) — pre-install checks for MCP servers |
+| AIくさい文章から脱出する技術 | [rhythm-lens](https://kenimoto.dev/ja/products/rhythm-lens/) — measures the rhythm of prose |
 
-Full catalog: see [llms.txt](/llms.txt).
+## Publishing
 
-## Technical Expertise
+- 39 Kindle books in Japanese, English, Portuguese and Spanish (as of December 2026)
+- Commercially published: 『MCP実践セキュリティ』 (Impress NextPublishing, October 2026)
+- Recorded course: Advanced RAG実践 — RAG to knowledge graphs and GraphRAG (Coloso; pre-sale since December 2026, videos from March 2027): https://coloso.jp/products/softwareengineer-imoto-jp
+- Full catalog: https://kenimoto.dev/ja/books/
 
-- Languages: TypeScript, Kotlin, Python, JavaScript
-- AI/LLM: Claude Code, GPT-4, Gemini, Context Engineering, Prompt Engineering
-- Cloud: AWS, Azure, Firebase, Google Cloud
-- Mobile: Android (Kotlin/Java)
-- Web: Astro, React, Next.js, Tailwind CSS
-- Protocols: WebRTC, MCP (Model Context Protocol)
-- DevOps: GitHub Actions, Docker, CI/CD
+## Career
 
-## Research Interests
+- Graduated from Kyushu Institute of Technology (情報工学部)
+- Robot application development (autonomous navigation, face recognition), then a systems integrator
+- At a remote customer-service startup and through contract work: video calling, speech recognition, and RAG-based automated responses
+- Founded Propel-Lab LLC in 2025 (Fukuoka, Japan)
 
-- Human-AI Interaction (human-AI collaboration design)
-- AI Meeting Participants (meeting AI participant design)
-- Autonomous AI Agents
+## Technical areas
 
-## Connect
+- AI agents and harness design: Claude Code, CLAUDE.md / AGENTS.md, MCP
+- RAG and knowledge graphs, evaluation datasets
+- LLMO (making content discoverable by AI search)
+- Voice and real-time communication: WebRTC, speech recognition
+- Languages: TypeScript, Python, Kotlin
 
+## Contact
+
+- Email: imoto@propel-lab.co.jp
+- Website: https://kenimoto.dev
+- X: https://x.com/kenimo49
 - LinkedIn: https://linkedin.com/in/kenimo49
-- X (Twitter): https://x.com/kenimo49
-- Qiita: https://qiita.com/kenimo49
 - Zenn: https://zenn.dev/kenimo49
-- note: https://note.com/kenimo49
-- DEV.to: https://dev.to/kenimo49
-- YouTube: https://youtube.com/@Yureru-s4n
+- Qiita: https://qiita.com/kenimo49
 - Amazon Author: https://www.amazon.co.jp/stores/author/B0GQNPRCGF

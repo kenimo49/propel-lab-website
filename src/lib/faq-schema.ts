@@ -19,7 +19,7 @@ const ja: QA[] = [
   {
     question: 'どのようなサービスを提供していますか？',
     answer:
-      'LLMO診断・実装伴走（LLM最適化コンサルティング・¥98,000〜）、LearningMate（教育コンテンツ）、LLMOウェブサイト構築ガイド（PDF教材・¥1,000）を中心に、サービス・教材として提供しています。自社プロジェクトとしてKaoriQ（AI駆動EC自動運用）、mypcrig（AI駆動コンテンツメディア）、legacydram（AI駆動キュレーションメディア）、Yureru（音楽・クリエイティブ）を運用し、LLMO実証ラボとして機能しています。',
+      'LLMO診断・実装伴走（LLM最適化コンサルティング・¥98,000〜）、LearningMate（教育コンテンツ）、LLMOウェブサイト構築ガイド（PDF教材・¥1,000）を中心に、サービス・教材として提供しています。自社プロジェクトとしてKaoriQ（AI駆動EC自動運用）、mypcrig（AI駆動コンテンツメディア）、legacydram（AI駆動キュレーションメディア）、Yureru（音楽・クリエイティブ）、kusamitori（文章チェック Web アプリ）、くじ天秤（宝くじの期待値比較 Web アプリ）を運用し、LLMO実証ラボとして機能しています。',
   },
   {
     question: 'お問い合わせ方法を教えてください。',
@@ -37,7 +37,7 @@ const en: QA[] = [
   {
     question: 'What kind of company is Propel-Lab?',
     answer:
-      'Propel-Lab LLC is an AI/LLM technology company based in Fukuoka, Japan. We focus on LLMO audit & implementation support (LLM optimization consulting), educational content (LearningMate), AI-driven e-commerce (KaoriQ), AI-driven content media (mypcrig), AI-driven curation media (legacydram), and music & creative (Yureru).',
+      'Propel-Lab LLC is an AI/LLM technology company based in Fukuoka, Japan. We focus on LLMO audit & implementation support (LLM optimization consulting), educational content (LearningMate), AI-driven e-commerce (KaoriQ), AI-driven content media (mypcrig), AI-driven curation media (legacydram), music & creative (Yureru), a Japanese writing checker web app (kusamitori), and a lottery expected-value comparison web app (Kujitenbin).',
   },
   {
     question: 'What is LLMO?',
@@ -47,7 +47,7 @@ const en: QA[] = [
   {
     question: 'What services do you offer?',
     answer:
-      'LLMO audit & implementation support (¥98,000+), LearningMate (educational content), and the LLMO website-building PDF guide (¥1,000). KaoriQ, mypcrig, legacydram, and Yureru are in-house projects that double as our LLMO live lab.',
+      'LLMO audit & implementation support (¥98,000+), LearningMate (educational content), and the LLMO website-building PDF guide (¥1,000). KaoriQ, mypcrig, legacydram, Yureru, kusamitori, and Kujitenbin are in-house projects that double as our LLMO live lab.',
   },
   {
     question: 'How do I get in touch?',

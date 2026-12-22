@@ -32,6 +32,8 @@
 2. mypcrig — LLMエージェントによるPC選定メディアの自律運用（mypcrig.com GA4 + Search Consoleフィードバック）
 3. legacydram — LLMエージェントによるウィスキーキュレーションメディアの自律運用（legacydram.com 人物軸 × エンジニア視点）
 4. Yureru — 感動の構造化と音楽化プロジェクト（バーチャルシンガー Yumei / Silk Reign）
+5. kusamitori（臭み取り）— 文章チェック Web アプリ（https://kusamitori.com/ 無料。日本語の文章の「AIっぽく読まれる所」を理由・根拠・直し方つきで示す。AI が書いたかの判定はしない。文章はブラウザの外に出さない）
+6. くじ天秤（kujitenbin）— 宝くじの期待値比較 Web アプリ（https://kujitenbin.com/ 無料。「当てない、比べる」。当選確率は上がらないと明記し、期待値と確率を比べる）
 
 ## LearningMate（教育コンテンツ・出版事業）
 - 著者: ken imoto / シリーズ: エンジニアのためのAI実践シリーズ

@@ -51,7 +51,7 @@ LLM活用の教育コンテンツ企画・制作・販売。エンジニア、AI
 
 ## 自社プロジェクト・LLMO実証ラボ
 
-KaoriQ・mypcrig・legacydram・Yureru の4プロジェクトを自社運用中。LLMOフレームワーク・harness-ops の実証実験の場。
+KaoriQ・mypcrig・legacydram・Yureru・kusamitori・くじ天秤 の6プロジェクトを自社運用中。LLMOフレームワーク・harness-ops の実証実験の場。
 
 - 一覧: https://propel-lab.co.jp/products/
 `;

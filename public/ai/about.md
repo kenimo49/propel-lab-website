@@ -26,6 +26,8 @@ Propel-Lab LLC (合同会社 Propel-Lab) is an AI/LLM technology company based i
 5. **mypcrig** — AI-driven autonomous content media (mypcrig.com PC-selection guides with GA4 + Search Console feedback loop)
 6. **legacydram** — AI-driven autonomous curation media (legacydram.com whisky curation through an engineer's lens)
 7. **Yureru** — Music and creative project capturing emotional moments through AI-assisted music production
+8. **kusamitori** — Japanese writing checker web app (kusamitori.com: finds the parts of pasted Japanese text likely to read as AI-written and shows why, the evidence, and how to fix them; it does not judge whether AI wrote the text)
+9. **Kujitenbin (くじ天秤)** — Lottery expected-value comparison web app (kujitenbin.com: compares the expected value and probabilities of Japan's Jumbo lotteries; it states that it does not raise the odds of winning)
 
 ## Technology Expertise
 

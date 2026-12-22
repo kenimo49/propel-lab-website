@@ -18,6 +18,8 @@ const serviceImages: Record<string, string> = {
   'KaoriQ': 'kaoriq-ec-automation.jpg',
   'mypcrig': 'mypcrig-content-media.jpg',
   'legacydram': 'legacydram-curation-media.jpg',
+  'kusamitori': 'kusamitori-writing-check.jpg',
+  'くじ天秤': 'kujitenbin-lottery-ev.jpg',
 };
 
 ---
@@ -48,17 +50,21 @@ const serviceImages: Record<string, string> = {
         return (
           <div class={`${colSpan} fade-in-up stagger-${i + 1}`}>
             <div class="group bg-parchment border border-charcoal/8 overflow-hidden card-lift h-full">
-              <!-- Image -->
-              <div class="h-48 lg:h-56 overflow-hidden relative">
-                <img
-                  src={`${base}images/${imgFile}`}
-                  alt={service.name}
-                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/30 to-transparent"></div>
-                <!-- Number overlay -->
-                <div class="absolute top-4 left-5 font-mono text-sm text-cream/70 tracking-widest">{num}</div>
-              </div>
+              <!-- Image (画像が無い項目は画像枠を出さず、番号だけ本文の上に出す) -->
+              {imgFile ? (
+                <div class="h-48 lg:h-56 overflow-hidden relative">
+                  <img
+                    src={`${base}images/${imgFile}`}
+                    alt={service.name}
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-charcoal/30 to-transparent"></div>
+                  <!-- Number overlay -->
+                  <div class="absolute top-4 left-5 font-mono text-sm text-cream/70 tracking-widest">{num}</div>
+                </div>
+              ) : (
+                <div class="px-6 lg:px-8 pt-6 lg:pt-8 font-mono text-sm text-dim tracking-widest">{num}</div>
+              )}
 
               <!-- Content -->
               <div class="p-6 lg:p-8">

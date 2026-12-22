@@ -30,6 +30,8 @@ Productized services with fixed scope and upfront pricing — no sales meetings.
 6. mypcrig — AI-driven autonomous content media (mypcrig.com PC-selection guides with GA4 + Search Console feedback loop)
 7. legacydram — AI-driven autonomous curation media (legacydram.com whisky curation read through an engineer's lens)
 8. Yureru — Music and creative project featuring virtual singers Yumei and Silk Reign
+9. kusamitori — Japanese writing checker web app (https://kusamitori.com/, free): shows why parts of pasted Japanese text read as AI-written, with evidence and fixes; does not judge whether AI wrote it; text stays in the browser
+10. Kujitenbin (くじ天秤) — Lottery expected-value comparison web app (https://kujitenbin.com/, free): compares expected value and probabilities of Japan's Jumbo lotteries; does not raise the odds of winning
 
 ## LearningMate (Publishing)
 - Author: ken imoto / Series: AI Practice Series for Engineers

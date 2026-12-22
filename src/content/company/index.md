@@ -28,6 +28,8 @@ title: 会社概要 — 合同会社 Propel-Lab
 5. **mypcrig** — AI駆動コンテンツメディア（[mypcrig.com](https://mypcrig.com/) — PC選定ガイドの自律運用）
 6. **legacydram** — AI駆動キュレーションメディア（[legacydram.com](https://legacydram.com/) — ウィスキー×エンジニアの人物軸キュレーション）
 7. **Yureru** — 感動の構造化と音楽化プロジェクト（バーチャルシンガー Yumei / Silk Reign）
+8. **kusamitori** — 文章チェック Web アプリ（[kusamitori.com](https://kusamitori.com/) — 日本語の文章の「AIっぽく読まれる所」を理由・根拠・直し方つきで示す）
+9. **くじ天秤** — 宝くじの期待値比較 Web アプリ（[kujitenbin.com](https://kujitenbin.com/) — 「当てない、比べる」。期待値と確率を比べる）
 
 ## 代表者プロフィール
 

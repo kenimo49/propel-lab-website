@@ -57,6 +57,32 @@ export const serviceSchemas = [
     description: '感動の構造化と音楽化プロジェクト',
     inLanguage: 'ja',
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://propel-lab.co.jp/#service-kusamitori',
+    name: 'kusamitori',
+    alternateName: '臭み取り',
+    provider: { '@id': 'https://propel-lab.co.jp/#org' },
+    serviceType: '文章チェック Web アプリ',
+    description:
+      '貼った日本語の文章（8,000字まで）から「AIっぽく読まれる所」を見つけ、1件ずつ理由・根拠（強さのラベルつき）・直し方を示す無料の Web アプリ。AI が書いたかの判定はしない。貼った文章はブラウザの外に出さない',
+    url: 'https://kusamitori.com/',
+    inLanguage: 'ja',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://propel-lab.co.jp/#service-kujitenbin',
+    name: 'くじ天秤',
+    alternateName: 'kujitenbin',
+    provider: { '@id': 'https://propel-lab.co.jp/#org' },
+    serviceType: '宝くじの期待値比較 Web アプリ',
+    description:
+      '「当てない、比べる」宝くじの期待値比較 Web アプリ（無料）。当選確率は上がらないと明記し、ジャンボ系5種とミニの2022〜2026年の期待値と確率を比べて、買う回を決める材料を出す。等級表は総務省の公開データ',
+    url: 'https://kujitenbin.com/',
+    inLanguage: 'ja',
+  },
 ];
 
 /** English Service entities for /en/. Same @id as the JP set (one entity, language-tagged). */
@@ -115,6 +141,32 @@ export const serviceSchemasEn = [
     provider: { '@id': 'https://propel-lab.co.jp/#org' },
     serviceType: 'Music & Creative',
     description: 'A music project that captures fleeting emotional moments through music, words, and visuals.',
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://propel-lab.co.jp/#service-kusamitori',
+    name: 'kusamitori',
+    alternateName: '臭み取り',
+    provider: { '@id': 'https://propel-lab.co.jp/#org' },
+    serviceType: 'Japanese writing checker web app',
+    description:
+      'A free web app that finds the parts of pasted Japanese text (up to 8,000 characters) likely to read as AI-written, and shows for each one why it reads that way, the evidence (with a strength label), and how to fix it. It does not judge whether AI wrote the text, and the pasted text never leaves the browser.',
+    url: 'https://kusamitori.com/',
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://propel-lab.co.jp/#service-kujitenbin',
+    name: 'Kujitenbin',
+    alternateName: 'くじ天秤',
+    provider: { '@id': 'https://propel-lab.co.jp/#org' },
+    serviceType: 'Lottery expected-value comparison web app',
+    description:
+      'A free web app built on "compare, don\'t chase a win": it states that it does not raise the odds of winning, and compares the expected value and probabilities of Japan\'s five Jumbo lotteries and their Mini editions (2022–2026) to help decide which draw to buy. Prize tables come from public data of the Ministry of Internal Affairs and Communications.',
+    url: 'https://kujitenbin.com/',
     inLanguage: 'en',
   },
 ];

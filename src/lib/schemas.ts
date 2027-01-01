@@ -191,7 +191,7 @@ export const serviceSchemasEn = [
     provider: { '@id': 'https://propel-lab.co.jp/#org' },
     serviceType: 'Dictionary of engineering laws and quotes',
     description:
-      'A free dictionary of the laws, principles, and quotes engineers run into at work. Each entry is traced back to its original source and published only once verified, with the date checked and where the source is; for sayings the credited person never said, it names who actually said them. Available in Japanese, English, Portuguese, and Spanish.',
+      'A free dictionary of the laws, principles, and quotes engineers run into at work. Each entry is traced back to its original source and published only once verified, noting when it was checked and where the source can be found; for sayings the credited person never said, it names who actually said them. The site is in Japanese, English, Portuguese, and Spanish, with the first entries in Japanese.',
     url: 'https://kotoishi.com/',
     inLanguage: 'en',
   },

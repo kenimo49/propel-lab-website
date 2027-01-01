@@ -13,21 +13,28 @@ import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { services } from '../data/services';
+import { PRODUCT_LP_IDS } from '../data/product-metrics';
 import { serviceSchemas, llmoAuditServiceSchema } from '../lib/schemas';
 import { faqSchemaJa } from '../lib/faq-schema';
 
 // 01 技術サポート: 中身だけを書く (実績の数字・顧客名・効果の約束は書かない)
 const supportItems = [
-  { title: 'AI による業務の自動化', body: '手作業で回している業務を、AI とスクリプトで自動で回る形にします。' },
-  { title: 'コンテンツの宣伝戦略', body: '記事・本・SNS で何をどこに出すかを、実測のデータをもとに決めます。' },
-  { title: 'LLMO（AI 検索への最適化）', body: 'ChatGPT や Perplexity などの AI 検索に、サイトの情報が正しく拾われるようにします。' },
-  { title: 'プロダクトの技術構成の相談', body: 'プロダクトの話を聞いて、企業向け（エンプラ）と個人向け（toC）それぞれに合う技術構成を助言します。' },
+  { title: 'AI による業務の自動化', body: '手作業で回している業務を、AI とスクリプトで自動で回るようにします。' },
+  { title: 'コンテンツの宣伝戦略', body: '作った仕組みやサービスを、届けたい人に見つけてもらうところまで手伝います。記事、本、SNS のどこに何を出すかを、実測のデータをもとに決めます。' },
+  { title: 'LLMO（AI 検索への最適化）', body: 'サイトの構成と、AI 向けに中身をまとめた公開ファイルを整えて、ChatGPT や Perplexity などの AI 検索に会社や商品の情報が正しく出るようにします。' },
+  { title: 'プロダクトの技術構成の相談', body: 'プロダクトの話を聞いて、社内で使う業務システムか、一般の人向けのサービスかに合わせて、技術構成を助言します。' },
 ];
 
 // 02 自社プロダクト: 名前と URL は services.ts から引く (説明の短い言い方だけここで持つ)
+// 自社の LP (/products/<id>/) があるものは、外部サイトでなく LP へ送る
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
 function fromServices(id: string, image: string, caption: string): TopCard {
   const s = services.find((x) => x.id === id);
   if (!s || !s.external_url) throw new Error(`services.ts に ${id} の external_url がありません`);
+  if (PRODUCT_LP_IDS.includes(id)) {
+    return { name: s.name, caption, href: `${base}products/${id}/`, external: false, image, alt: `${s.name}の画面` };
+  }
   return { name: s.name, caption, href: s.external_url, image, alt: `${s.name}の画面` };
 }
 
@@ -63,7 +70,7 @@ const mediaCards: TopCard[] = [
           id="support"
           num="01"
           title="技術サポート"
-          lead="AI を使った業務の仕組みづくりと、プロダクトの技術の相談を受けています。"
+          lead="AI を使った業務の仕組みづくりと、プロダクトの技術の相談を受けています。提案するのは、自社のプロダクトで実際に回して効いた方法だけです。"
         >
           <ul class="grid gap-5 sm:grid-cols-2">
             {supportItems.map((item) => (
@@ -81,7 +88,7 @@ const mediaCards: TopCard[] = [
           id="products"
           num="02"
           title='自社<br class="hidden md:inline" />プロダクト'
-          lead="自社で作って運用しているプロダクトです。技術サポートで扱う仕組みは、まずここで試しています。"
+          lead="自社で作って運用している Web アプリとメディアです。技術サポートで扱う仕組みは、まずここで試しています。人が実際に来るか、AI に任せて回り続けるかを確かめてから、相談の場で提案します。"
         >
           <h3 style="font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif" class="mb-3 text-sm font-bold text-ink tracking-normal">Web アプリ</h3>
           <TopCards cards={appCards} />
@@ -92,7 +99,7 @@ const mediaCards: TopCard[] = [
           id="books"
           num="03"
           title="技術書・講座"
-          lead="Claude Code、ハーネスエンジニアリング、ナレッジグラフなど、実際に試して確かめたことを本にしています。日本語・英語・ポルトガル語・スペイン語で出しています。"
+          lead="試して分かったことは、本と講座にまとめて公開しています。Claude Code、ハーネスエンジニアリング（AI エージェントを安定して動かす仕組みづくり）、ナレッジグラフなどの本を、日本語、英語、ポルトガル語、スペイン語で出しています。"
         >
           <TopShelf />
         </TopSection>

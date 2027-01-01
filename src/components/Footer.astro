@@ -70,47 +70,47 @@ const navHrefs = lang === 'en'
 const altLangHref = lang === 'en' ? base : `${base}en/`;
 ---
 
-<footer class="bg-paper text-muted border-t border-line py-16 relative">
+<footer class="bg-ink text-paper/60 border-t border-paper/15 py-16 relative">
   <div class="mx-auto max-w-7xl px-6 lg:px-12">
     <div class="grid lg:grid-cols-12 gap-10 mb-12">
       <!-- Brand -->
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <img
-            src={`${base}images/propel-lab-logo-header.png`}
+            src={`${base}images/propel-lab-logo-white.png`}
             alt="Propel-Lab"
             class="h-8 w-auto"
           />
         </div>
-        <p class="text-sm leading-relaxed text-ink max-w-sm">{labels.mission}</p>
+        <p class="text-sm leading-relaxed text-paper max-w-sm">{labels.mission}</p>
       </div>
 
       <!-- Navigation -->
       <div class="lg:col-span-3">
-        <div class="font-mono text-[11px] text-muted tracking-[0.2em] uppercase mb-4">{labels.navHeading}</div>
+        <div class="font-mono text-[11px] text-paper/60 tracking-[0.2em] uppercase mb-4">{labels.navHeading}</div>
         <ul class="space-y-2">
-          <li><a href={navHrefs.home} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.home}</a></li>
+          <li><a href={navHrefs.home} class="text-sm text-paper hover:text-jade transition-colors">{labels.home}</a></li>
           {navHrefs.support && labels.support && navHrefs.products && labels.products && navHrefs.books && labels.books && (
             <>
-              <li><a href={navHrefs.support} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.support}</a></li>
-              <li><a href={navHrefs.products} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.products}</a></li>
-              <li><a href={navHrefs.books} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.books}</a></li>
+              <li><a href={navHrefs.support} class="text-sm text-paper hover:text-jade transition-colors">{labels.support}</a></li>
+              <li><a href={navHrefs.products} class="text-sm text-paper hover:text-jade transition-colors">{labels.products}</a></li>
+              <li><a href={navHrefs.books} class="text-sm text-paper hover:text-jade transition-colors">{labels.books}</a></li>
             </>
           )}
           {lang === 'en' && (
-            <li><a href={navHrefs.services} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.services}</a></li>
+            <li><a href={navHrefs.services} class="text-sm text-paper hover:text-jade transition-colors">{labels.services}</a></li>
           )}
-          <li><a href={navHrefs.company} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.company}</a></li>
-          <li><a href={navHrefs.contact} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.contact}</a></li>
+          <li><a href={navHrefs.company} class="text-sm text-paper hover:text-jade transition-colors">{labels.company}</a></li>
+          <li><a href={navHrefs.contact} class="text-sm text-paper hover:text-jade transition-colors">{labels.contact}</a></li>
         </ul>
         {lang === 'ja' && (
-          <ul class="mt-6 space-y-2 border-t border-line pt-6">
-            <li><a href={navHrefs.services} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.services}</a></li>
+          <ul class="mt-6 space-y-2 border-t border-paper/15 pt-6">
+            <li><a href={navHrefs.services} class="text-sm text-paper hover:text-jade transition-colors">{labels.services}</a></li>
             {navHrefs.projects && labels.projects && (
-              <li><a href={navHrefs.projects} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.projects}</a></li>
+              <li><a href={navHrefs.projects} class="text-sm text-paper hover:text-jade transition-colors">{labels.projects}</a></li>
             )}
             {labels.members && (
-              <li><a href={`${base}members/`} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.members}</a></li>
+              <li><a href={`${base}members/`} class="text-sm text-paper hover:text-jade transition-colors">{labels.members}</a></li>
             )}
           </ul>
         )}
@@ -118,12 +118,12 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
 
       <!-- Company info -->
       <div class="lg:col-span-4">
-        <div class="font-mono text-[11px] text-muted tracking-[0.2em] uppercase mb-4">{labels.companyHeading}</div>
-        <ul class="text-sm space-y-2 text-ink">
+        <div class="font-mono text-[11px] text-paper/60 tracking-[0.2em] uppercase mb-4">{labels.companyHeading}</div>
+        <ul class="text-sm space-y-2 text-paper">
           <li class="font-mono text-xs">{labels.companyDisplay}</li>
           <li class="font-mono text-xs">{labels.addressDisplay}</li>
           <li>
-            <a href={`mailto:${company.email}`} class="font-mono text-xs text-jade-text hover:underline underline-offset-4">
+            <a href={`mailto:${company.email}`} class="font-mono text-xs text-jade hover:underline underline-offset-4">
               {company.email}
             </a>
           </li>
@@ -132,20 +132,20 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
     </div>
 
     <!-- Bottom bar -->
-    <div class="border-t border-line pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-[11px] font-mono text-muted tracking-wider">
+    <div class="border-t border-paper/15 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-[11px] font-mono text-paper/60 tracking-wider">
         &copy; {new Date().getFullYear()} {company.name}
       </p>
       <div class="flex items-center gap-4 flex-wrap justify-center">
         {lang === 'ja' && (
           <>
-            <a href={`${base}legal/specified-commercial/`} class="text-[11px] font-mono text-muted hover:text-ink transition-colors tracking-wider">特定商取引法に基づく表記</a>
+            <a href={`${base}legal/specified-commercial/`} class="text-[11px] font-mono text-paper/60 hover:text-ink transition-colors tracking-wider">特定商取引法に基づく表記</a>
             <span class="text-line">·</span>
           </>
         )}
-        <a href={altLangHref} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'} class="text-[11px] font-mono text-muted hover:text-ink transition-colors tracking-wider">{labels.altLang}</a>
+        <a href={altLangHref} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'} class="text-[11px] font-mono text-paper/60 hover:text-ink transition-colors tracking-wider">{labels.altLang}</a>
         <span class="text-line">·</span>
-        <span class="text-[11px] font-mono text-muted tracking-wider">Fukuoka, Japan</span>
+        <span class="text-[11px] font-mono text-paper/60 tracking-wider">Fukuoka, Japan</span>
       </div>
     </div>
   </div>

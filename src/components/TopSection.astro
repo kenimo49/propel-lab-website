@@ -9,6 +9,8 @@ export interface TopCard {
   href: string;
   image: string;
   alt: string;
+  /** false のときは同じタブで開く (サイト内の LP)。省くと外部サイトとして新しいタブで開く */
+  external?: boolean;
   /** 本の表紙は真ん中、アプリの画面は上を見せる */
   position?: 'center' | 'top';
 }

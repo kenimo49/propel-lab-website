@@ -56,7 +56,8 @@ export interface LlmoMetricSlot {
 
 export interface ProductMetrics {
   /** 状態の札 (例: 売却検討中) */
-  status?: { label: string; kind: 'for-sale' };
+  /** 売却検討中のときに付ける。includes は譲渡に含めるもの (タグで見せる) */
+  status?: { label: string; kind: 'for-sale'; includes?: string[] };
   /** 公開日 (YYYY-MM-DD) */
   launchedAt: string;
   /** 新しい月が先頭 */
@@ -79,7 +80,7 @@ export const AI_REFERRAL_SOURCES = [
 
 export const productMetrics: Record<string, ProductMetrics> = {
   kujitenbin: {
-    status: { label: '売却検討中', kind: 'for-sale' },
+    status: { label: '売却検討中', kind: 'for-sale', includes: ['ドメイン', 'ソースコード', 'データ'] },
     launchedAt: '2026-12-21',
     months: [
       {

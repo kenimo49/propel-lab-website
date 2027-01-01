@@ -18,7 +18,7 @@ const SCREENSHOTS: Record<string, string> = {
 };
 
 /** 譲渡・事業の相談の宛先 */
-const DEAL_EMAIL = 'imoto@propel-lab.co.jp';
+const DEAL_EMAIL = 'info@propel-lab.co.jp';
 
 export function getStaticPaths() {
   return services
@@ -285,6 +285,16 @@ const pageSchema = {
 
         {metrics.status?.kind === 'for-sale' && (
           <TopSection id="deal" num="06" title="譲渡の相談" lead={`${service.name}は、売却を検討しています。譲渡についてのご相談を受けています。`}>
+            {metrics.status.includes && (
+              <div class="mb-5">
+                <p class="text-xs text-muted">譲渡に含めるもの</p>
+                <ul class="mt-2 flex flex-wrap gap-2">
+                  {metrics.status.includes.map((item) => (
+                    <li class="border border-line bg-paper px-3 py-1 text-sm text-ink">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div class="bg-surface border border-line px-6 py-5">
               <p class="text-sm text-ink">メールでご連絡ください。</p>
               <p class="mt-2 font-mono text-[15px] text-ink select-all">{DEAL_EMAIL}</p>

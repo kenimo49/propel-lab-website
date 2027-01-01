@@ -12,6 +12,9 @@ const labels = lang === 'en'
   ? {
       navHeading: 'Navigation',
       home: 'Home',
+      books: null,
+      apps: null,
+      media: null,
       services: 'Services',
       projects: null,
       members: null,
@@ -19,13 +22,16 @@ const labels = lang === 'en'
       contact: 'Contact',
       companyHeading: 'Company',
       altLang: '日本語',
-      mission: 'Engineering the next generation of business models with AI.',
+      mission: 'We write books for engineers and build web tools from them. A small company in Fukuoka, Japan.',
       addressDisplay: 'Tenjin First Bldg. 7F, 4-6-28 Tenjin, Chuo-ku, Fukuoka, Japan',
       companyDisplay: company.nameEn,
     }
   : {
       navHeading: 'Navigation',
       home: 'トップ',
+      books: '本・講座',
+      apps: 'アプリ',
+      media: 'メディア',
       services: 'サービス・教材',
       projects: '自社プロジェクト',
       company: '会社概要',
@@ -33,7 +39,8 @@ const labels = lang === 'en'
       contact: 'お問い合わせ',
       companyHeading: 'Company',
       altLang: 'English',
-      mission: company.mission,
+      // company.mission は強調語を含むので、フッターには事実の文を出す (データは別 PR で整理)
+      mission: '本を書き、本から道具をつくる。福岡の小さな会社です。',
       addressDisplay: company.address,
       companyDisplay: company.name,
     };
@@ -41,6 +48,9 @@ const labels = lang === 'en'
 const navHrefs = lang === 'en'
   ? {
       home: `${base}en/`,
+      books: null,
+      apps: null,
+      media: null,
       services: `${base}en/#services`,
       projects: null,
       company: `${base}en/#about`,
@@ -48,6 +58,9 @@ const navHrefs = lang === 'en'
     }
   : {
       home: base,
+      books: `${base}#books`,
+      apps: `${base}#apps`,
+      media: `${base}#media`,
       services: `${base}services/`,
       projects: `${base}products/`,
       company: `${base}company/`,
@@ -57,7 +70,7 @@ const navHrefs = lang === 'en'
 const altLangHref = lang === 'en' ? base : `${base}en/`;
 ---
 
-<footer class="bg-deep text-dim py-16 relative">
+<footer class="bg-paper text-muted border-t border-line py-16 relative">
   <div class="mx-auto max-w-7xl px-6 lg:px-12">
     <div class="grid lg:grid-cols-12 gap-10 mb-12">
       <!-- Brand -->
@@ -66,37 +79,44 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
           <img
             src={`${base}images/propel-lab-logo-header.png`}
             alt="Propel-Lab"
-            class="h-7 w-auto opacity-60 brightness-0 invert"
+            class="h-8 w-auto"
           />
         </div>
-        <p class="text-sm leading-relaxed text-dim/70 max-w-sm">{labels.mission}</p>
+        <p class="text-sm leading-relaxed text-ink max-w-sm">{labels.mission}</p>
       </div>
 
       <!-- Navigation -->
       <div class="lg:col-span-3">
-        <div class="font-mono text-[10px] text-faint/40 tracking-[0.2em] uppercase mb-4">{labels.navHeading}</div>
+        <div class="font-mono text-[11px] text-muted tracking-[0.2em] uppercase mb-4">{labels.navHeading}</div>
         <ul class="space-y-2">
-          <li><a href={navHrefs.home} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.home}</a></li>
-          <li><a href={navHrefs.services} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.services}</a></li>
+          <li><a href={navHrefs.home} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.home}</a></li>
+          {navHrefs.books && labels.books && (
+            <>
+              <li><a href={navHrefs.books} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.books}</a></li>
+              <li><a href={navHrefs.apps} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.apps}</a></li>
+              <li><a href={navHrefs.media} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.media}</a></li>
+            </>
+          )}
+          <li><a href={navHrefs.services} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.services}</a></li>
           {navHrefs.projects && labels.projects && (
-            <li><a href={navHrefs.projects} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.projects}</a></li>
+            <li><a href={navHrefs.projects} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.projects}</a></li>
           )}
-          <li><a href={navHrefs.company} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.company}</a></li>
+          <li><a href={navHrefs.company} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.company}</a></li>
           {labels.members && (
-            <li><a href={`${base}members/`} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.members}</a></li>
+            <li><a href={`${base}members/`} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.members}</a></li>
           )}
-          <li><a href={navHrefs.contact} class="text-sm text-dim/70 hover:text-cream transition-colors font-mono">{labels.contact}</a></li>
+          <li><a href={navHrefs.contact} class="text-sm text-ink hover:text-jade-text transition-colors">{labels.contact}</a></li>
         </ul>
       </div>
 
       <!-- Company info -->
       <div class="lg:col-span-4">
-        <div class="font-mono text-[10px] text-faint/40 tracking-[0.2em] uppercase mb-4">{labels.companyHeading}</div>
-        <ul class="text-sm space-y-2 text-dim/70">
+        <div class="font-mono text-[11px] text-muted tracking-[0.2em] uppercase mb-4">{labels.companyHeading}</div>
+        <ul class="text-sm space-y-2 text-ink">
           <li class="font-mono text-xs">{labels.companyDisplay}</li>
           <li class="font-mono text-xs">{labels.addressDisplay}</li>
           <li>
-            <a href={`mailto:${company.email}`} class="font-mono text-xs hover:text-cream transition-colors">
+            <a href={`mailto:${company.email}`} class="font-mono text-xs text-jade-text hover:underline underline-offset-4">
               {company.email}
             </a>
           </li>
@@ -105,20 +125,20 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
     </div>
 
     <!-- Bottom bar -->
-    <div class="border-t border-cream/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-[11px] font-mono text-dim/40 tracking-wider">
+    <div class="border-t border-line pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-[11px] font-mono text-muted tracking-wider">
         &copy; {new Date().getFullYear()} {company.name}
       </p>
       <div class="flex items-center gap-4 flex-wrap justify-center">
         {lang === 'ja' && (
           <>
-            <a href={`${base}legal/specified-commercial/`} class="text-[11px] font-mono text-dim/40 hover:text-cream/60 transition-colors tracking-wider">特定商取引法に基づく表記</a>
-            <span class="text-dim/20">·</span>
+            <a href={`${base}legal/specified-commercial/`} class="text-[11px] font-mono text-muted hover:text-ink transition-colors tracking-wider">特定商取引法に基づく表記</a>
+            <span class="text-line">·</span>
           </>
         )}
-        <a href={altLangHref} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'} class="text-[11px] font-mono text-dim/40 hover:text-cream/60 transition-colors tracking-wider">{labels.altLang}</a>
-        <span class="text-dim/20">·</span>
-        <span class="text-[11px] font-mono text-dim/30 tracking-wider">Fukuoka, Japan</span>
+        <a href={altLangHref} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'} class="text-[11px] font-mono text-muted hover:text-ink transition-colors tracking-wider">{labels.altLang}</a>
+        <span class="text-line">·</span>
+        <span class="text-[11px] font-mono text-muted tracking-wider">Fukuoka, Japan</span>
       </div>
     </div>
   </div>

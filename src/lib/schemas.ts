@@ -83,6 +83,19 @@ export const serviceSchemas = [
     url: 'https://kujitenbin.com/',
     inLanguage: 'ja',
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://propel-lab.co.jp/#service-kotoishi',
+    name: 'コトイシ',
+    alternateName: 'kotoishi',
+    provider: { '@id': 'https://propel-lab.co.jp/#org' },
+    serviceType: 'エンジニアの法則・名言辞典',
+    description:
+      'エンジニアが仕事で出会う法則・原則・名言を、1つずつ出典までさかのぼって確かめ、確かめたものだけを載せる無料の辞典サイト。確かめた日と原典の場所を書き、本人が言っていない言葉は誰の言葉かまで書く。日本語・英語・ポルトガル語・スペイン語の4言語',
+    url: 'https://kotoishi.com/',
+    inLanguage: 'ja',
+  },
 ];
 
 /** English Service entities for /en/. Same @id as the JP set (one entity, language-tagged). */
@@ -167,6 +180,19 @@ export const serviceSchemasEn = [
     description:
       'A free web app built on "compare, don\'t chase a win": it states that it does not raise the odds of winning, and compares the expected value and probabilities of Japan\'s five Jumbo lotteries and their Mini editions (2022–2026) to help decide which draw to buy. Prize tables come from public data of the Ministry of Internal Affairs and Communications.',
     url: 'https://kujitenbin.com/',
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://propel-lab.co.jp/#service-kotoishi',
+    name: 'Kotoishi',
+    alternateName: 'コトイシ',
+    provider: { '@id': 'https://propel-lab.co.jp/#org' },
+    serviceType: 'Dictionary of engineering laws and quotes',
+    description:
+      'A free dictionary of the laws, principles, and quotes engineers run into at work. Each entry is traced back to its original source and published only once verified, with the date checked and where the source is; for sayings the credited person never said, it names who actually said them. Available in Japanese, English, Portuguese, and Spanish.',
+    url: 'https://kotoishi.com/',
     inLanguage: 'en',
   },
 ];

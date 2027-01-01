@@ -28,6 +28,7 @@ Propel-Lab LLC (合同会社 Propel-Lab) is an AI/LLM technology company based i
 7. **Yureru** — Music and creative project capturing emotional moments through AI-assisted music production
 8. **kusamitori** — Japanese writing checker web app (kusamitori.com: finds the parts of pasted Japanese text likely to read as AI-written and shows why, the evidence, and how to fix them; it does not judge whether AI wrote the text)
 9. **Kujitenbin (くじ天秤)** — Lottery expected-value comparison web app (kujitenbin.com: compares the expected value and probabilities of Japan's Jumbo lotteries; it states that it does not raise the odds of winning)
+10. **Kotoishi (コトイシ)** — Dictionary of engineering laws and quotes (kotoishi.com: each entry is traced back to its original source and published only once verified)
 
 ## Technology Expertise
 

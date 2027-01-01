@@ -30,6 +30,7 @@ title: 会社概要 — 合同会社 Propel-Lab
 7. **Yureru** — 感動の構造化と音楽化プロジェクト（バーチャルシンガー Yumei / Silk Reign）
 8. **kusamitori** — 文章チェック Web アプリ（[kusamitori.com](https://kusamitori.com/) — 日本語の文章の「AIっぽく読まれる所」を理由・根拠・直し方つきで示す）
 9. **くじ天秤** — 宝くじの期待値比較 Web アプリ（[kujitenbin.com](https://kujitenbin.com/) — 「当てない、比べる」。期待値と確率を比べる）
+10. **コトイシ** — エンジニアの法則・名言辞典（[kotoishi.com](https://kotoishi.com/) — 出典までさかのぼって確かめたものだけを載せる）
 
 ## 代表者プロフィール
 

@@ -53,6 +53,12 @@
 - **サイト**: https://kujitenbin.com/
 - **技術**: Astro + Tailwind, Cloudflare Workers, loop-dev-ops
 
+### コトイシ（kotoishi）— エンジニアの法則・名言辞典
+- **ステータス**: 運用中（2027年1月1日公開、無料）
+- **概要**: エンジニアが仕事で出会う法則・原則・名言を、出典までさかのぼって確かめたものだけ載せる。本人が言っていない言葉は誰の言葉かまで書く。4言語（本文はまず日本語で9ページ）
+- **サイト**: https://kotoishi.com/
+- **技術**: Astro, Cloudflare Workers Static Assets
+
 ### Persona Platform（研究開発）
 - **ステータス**: 開発中
 - **概要**: 性格データ（MBTI/エニアグラム/DiSC/ビッグファイブ等）をハブとした、パーソナライズドサービス基盤

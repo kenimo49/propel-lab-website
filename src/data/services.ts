@@ -138,4 +138,15 @@ export const services: Service[] = [
     external_url: 'https://kujitenbin.com/',
     kind: 'project',
   },
+  {
+    id: 'kotoishi',
+    name: 'コトイシ',
+    category: 'エンジニアの法則・名言辞典',
+    summary: 'エンジニアが仕事で出会う法則・原則・名言を、1つずつ出典までさかのぼって確かめ、確かめたものだけを載せる無料の辞典サイト。確かめた日と原典の場所を書き、本人が言っていない言葉は誰の言葉かまで書く',
+    target: '設計レビューや会議で法則・名言を持ち出され、元の意味と出典を確かめたいエンジニア',
+    tech: ['Astro', 'Cloudflare Workers Static Assets', '4言語（日本語・英語・ポルトガル語・スペイン語）'],
+    platforms: ['kotoishi.com'],
+    external_url: 'https://kotoishi.com/',
+    kind: 'project',
+  },
 ];

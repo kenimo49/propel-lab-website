@@ -55,7 +55,6 @@ function section(heading: string): { paragraphs: string[]; items: string[] } {
 const overview = section('概要');
 const features = section('特徴');
 const audience = section('対象');
-const stack = section('技術スタック');
 
 const serif = "font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif";
 
@@ -111,7 +110,7 @@ const secondary = latest ? [{ label: '検索からのクリック数', metric: l
 const screenshot = SCREENSHOTS[service.id];
 const siteUrl = service.external_url ?? '';
 const title = `${service.name} — ${service.category} | 合同会社Propel-Lab`;
-const description = `${service.name}は合同会社Propel-Labが作って運用している${service.category}です。何をするものか、技術構成、画面と、月ごとのアクセス数・検索での表示回数・売上と利益を載せています。`;
+const description = `${service.name}は合同会社Propel-Labが作って運用している${service.category}です。何をするものかと画面、月ごとのアクセス数・検索での表示回数・売上と利益を載せています。`;
 
 const pageSchema = {
   '@context': 'https://schema.org',
@@ -184,15 +183,7 @@ const pageSchema = {
 
         <TopSection id="audience" num="02" title='誰に<br class="hidden md:inline" />向けたものか' lead={audience.paragraphs[0] ?? service.target} />
 
-        <TopSection id="stack" num="03" title="技術構成" lead="リポジトリの package.json と README で確かめた構成です。">
-          <ul class="border-t border-line">
-            {stack.items.map((item) => (
-              <li class="border-b border-line py-3 text-sm leading-[1.9] text-ink [word-break:auto-phrase]">{item}</li>
-            ))}
-          </ul>
-        </TopSection>
-
-        <TopSection id="numbers" num="04" title="数字" lead="アクセス・検索・売上と利益を、月ごとにそのまま出しています。0円の月も 0円と書きます。">
+        <TopSection id="numbers" num="03" title="数字" lead="アクセス・検索・売上と利益を、月ごとにそのまま出しています。0円の月も 0円と書きます。">
           {latest ? (
             <div>
               <h3 style={serif} class="mb-3 text-sm font-bold text-ink tracking-normal">
@@ -271,7 +262,7 @@ const pageSchema = {
           )}
         </TopSection>
 
-        <TopSection id="llmo" num="05" title="LLMO の効果" lead="AI 検索への最適化（LLMO）の効果も、ここに出していきます。">
+        <TopSection id="llmo" num="04" title="LLMO の効果" lead="AI 検索への最適化（LLMO）の効果も、ここに出していきます。">
           <ul class="grid gap-5 sm:grid-cols-2">
             {metrics.llmo.map((slot) => (
               <li class="border border-dashed border-line px-5 py-5">
@@ -284,7 +275,7 @@ const pageSchema = {
         </TopSection>
 
         {metrics.status?.kind === 'for-sale' && (
-          <TopSection id="deal" num="06" title="譲渡の相談" lead={`${service.name}は、売却を検討しています。譲渡についてのご相談を受けています。`}>
+          <TopSection id="deal" num="05" title="譲渡の相談" lead={`${service.name}は、売却を検討しています。譲渡についてのご相談を受けています。`}>
             {metrics.status.includes && (
               <div class="mb-5">
                 <p class="text-xs text-muted">譲渡に含めるもの</p>

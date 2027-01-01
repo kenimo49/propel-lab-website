@@ -9,6 +9,13 @@
 
 export type MetricSource = 'GA4' | 'Search Console' | 'marketing-ops';
 
+/** 読む人に見せる出どころの呼び名。社内の道具の名前 (marketing-ops) はページに出さない */
+export const SOURCE_LABELS: Record<MetricSource, string> = {
+  GA4: 'GA4',
+  'Search Console': 'Search Console',
+  'marketing-ops': '社内の収支の記録',
+};
+
 export interface MeasuredMetric {
   status: 'measured';
   value: number;
@@ -49,7 +56,7 @@ export interface MonthMetrics {
 
 export interface LlmoMetricSlot {
   label: string;
-  /** 'preparing' の間は「測定の準備中」と出す */
+  /** 'preparing' の間は、LP には項目名 (label) だけを出す */
   status: 'preparing';
   description: string;
 }
@@ -93,7 +100,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessions (月ごと)',
           fetchedAt: '2027-01-01',
-          note: '参照元はほぼすべて直接 (direct)。国別では米国が68件',
+          note: '参照元はほぼすべて直接 (direct)。国別では米国が68件。ボット（自動のアクセス）が混ざっている可能性があります',
         },
         aiReferrals: {
           status: 'measured',

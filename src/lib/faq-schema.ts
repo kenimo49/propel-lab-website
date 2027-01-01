@@ -5,31 +5,34 @@ interface QA {
   answer: string;
 }
 
+// トップの FAQ (見える FAQ と JSON-LD の両方がここを参照する)。
+// 中身は src/content/faq/index.md (/faq.md) と public/llms-full.txt の FAQ にも写している。直すときは3か所をそろえる。
+// 価格・納期・実績の数字は書かない (決まっていないため)。
 const ja: QA[] = [
   {
-    question: 'Propel-Labはどのような会社ですか？',
+    question: 'Propel-Lab はどんな会社ですか？',
     answer:
-      '合同会社Propel-Labは、AI・LLM技術を活用した事業を展開する福岡発のテクノロジー企業です。LLM最適化コンサルティング（LLMO診断・実装伴走）、教育コンテンツ制作、AI駆動EC・コンテンツメディア・キュレーションメディア運用、音楽・クリエイティブ事業を柱に活動しています。',
+      '合同会社Propel-Labは福岡の会社です。事業は3つで、AI による業務の自動化やプロダクトの技術構成の相談などの技術サポート、自社の Web アプリと AI で運用しているメディアの開発と運用、技術書・講座の執筆をしています。技術サポートで提案するのは、自社のプロダクトで実際に回して効いた方法だけです。',
   },
   {
-    question: 'LLMOとは何ですか？',
+    question: '技術サポートでは何を頼めますか？',
     answer:
-      'LLMO（LLM Optimization）とは、ChatGPTやClaudeなどのLLM（大規模言語モデル）がWebサイトの情報を正確に理解・引用できるよう最適化する手法です。構造化データ、Markdown形式のコンテンツ提供、llms.txtなどを活用します。',
+      '次の4つです。AI による業務の自動化（手作業で回している業務を、AI とスクリプトで自動で回るようにする）。コンテンツの宣伝戦略（記事、本、SNS のどこに何を出すかを、実測のデータをもとに決める）。LLMO（AI 検索に、会社や商品の情報が正しく出るようにする）。プロダクトの技術構成の相談（社内で使う業務システムか、一般の人向けのサービスかに合わせて助言する）。',
   },
   {
-    question: 'どのようなサービスを提供していますか？',
+    question: 'LLMO とは何ですか？',
     answer:
-      'LLMO診断・実装伴走（LLM最適化コンサルティング・¥98,000〜）、LearningMate（教育コンテンツ）、LLMOウェブサイト構築ガイド（PDF教材・¥1,000）を中心に、サービス・教材として提供しています。自社プロジェクトとしてKaoriQ（AI駆動EC自動運用）、mypcrig（AI駆動コンテンツメディア）、legacydram（AI駆動キュレーションメディア）、Yureru（音楽・クリエイティブ）、kusamitori（文章チェック Web アプリ）、くじ天秤（宝くじの期待値比較 Web アプリ）、コトイシ（エンジニアの法則・名言辞典）を運用し、LLMO実証ラボとして機能しています。',
+      'LLMO（LLM Optimization）は、ChatGPT や Perplexity などの AI 検索に、会社や商品の情報が正しく出るようにする取り組みです。サイトの構成を整え、AI 向けに中身をまとめた公開ファイル（llms.txt など）を置きます。このサイトも同じやり方で作っています。',
   },
   {
-    question: 'お問い合わせ方法を教えてください。',
+    question: '相談はどう進みますか？',
     answer:
-      'メール（info@propel-lab.co.jp）、LinkedIn DM（https://www.linkedin.com/in/kenimo49）、X DM（https://x.com/kenimo49）の3つの方法でお問い合わせいただけます。企業様はメール、カジュアルなご相談はDMでもお気軽にどうぞ。',
+      'info@propel-lab.co.jp に、メールで相談の内容をお送りください。内容を伺ったうえで、こちらから進め方をお伝えします。',
   },
   {
     question: '代表者の経歴を教えてください。',
     answer:
-      'ソフトウェアエンジニア歴8年。Android/Web開発、エッジコンピューティング、ロボティクスを経て、現在はAIエージェント設計・コンテキストエンジニアリング・LLM活用に注力。5プロジェクト並列での開発経験があり、AWS/Azure/Firebaseの3大クラウドを同時に扱った実績を持ちます。詳しい経歴はLinkedIn（https://www.linkedin.com/in/kenimo49）をご覧ください。',
+      '代表社員の井本賢はソフトウェアエンジニアです。ロボットの制御から始まり、Android・Web アプリの開発を経て、今は AI エージェントを安定して動かす仕組みづくりと、そこで分かったことを本にまとめることに取り組んでいます。詳しい経歴は LinkedIn（https://www.linkedin.com/in/kenimo49）にあります。',
   },
 ];
 
@@ -37,27 +40,27 @@ const en: QA[] = [
   {
     question: 'What kind of company is Propel-Lab?',
     answer:
-      'Propel-Lab LLC is an AI/LLM technology company based in Fukuoka, Japan. We focus on LLMO audit & implementation support (LLM optimization consulting), educational content (LearningMate), AI-driven e-commerce (KaoriQ), AI-driven content media (mypcrig), AI-driven curation media (legacydram), music & creative (Yureru), a Japanese writing checker web app (kusamitori), a lottery expected-value comparison web app (Kujitenbin), and a dictionary of engineering laws and quotes (Kotoishi).',
+      'Propel-Lab LLC is a company based in Fukuoka, Japan. We have three lines of work: technical support (such as automating work with AI and advising on a product\'s technical architecture), building and running its own web apps and AI-operated media, and writing technical books and courses. In technical support, we only propose methods that we have run on our own products and seen work.',
+  },
+  {
+    question: 'What can I ask for in technical support?',
+    answer:
+      'Four things. Automating work with AI (turning work done by hand into something that runs on its own with AI and scripts). Content promotion strategy (deciding what to publish where, across articles, books, and social media, based on measured data). LLMO (making sure AI search shows accurate information about your company and products). Technical architecture advice for products (advice that fits whether it is an internal business system or a service for the general public).',
   },
   {
     question: 'What is LLMO?',
     answer:
-      'LLMO (LLM Optimization) is the practice of optimizing your website so large language models — ChatGPT, Claude, Gemini and others — can accurately understand and cite your content. It relies on three pillars: structured data (JSON-LD), Markdown delivery (URL.md pattern), and llms.txt manifests.',
+      'LLMO (LLM Optimization) is the work of making sure AI search, such as ChatGPT and Perplexity, shows accurate information about your company and products. It means organizing the structure of your site and publishing files that summarize its content for AI (such as llms.txt). This site is built the same way.',
   },
   {
-    question: 'What services do you offer?',
+    question: 'How does a consultation work?',
     answer:
-      'LLMO audit & implementation support (¥98,000+), LearningMate (educational content), and the LLMO website-building PDF guide (¥1,000). KaoriQ, mypcrig, legacydram, Yureru, kusamitori, Kujitenbin, and Kotoishi are in-house projects that double as our LLMO live lab.',
-  },
-  {
-    question: 'How do I get in touch?',
-    answer:
-      'Email info@propel-lab.co.jp for business inquiries. For casual conversations, LinkedIn (https://linkedin.com/in/kenimo49) and X (https://x.com/kenimo49) DMs are also welcome.',
+      'Send the details of what you would like to discuss by email to info@propel-lab.co.jp. After reading it, we will reply with how we can proceed.',
   },
   {
     question: 'Tell me about the founder.',
     answer:
-      'Ken Imoto, software engineer with 8+ years of experience across Android/Web development, edge computing, and robotics, now focused on AI agent design, context engineering, and LLM applications. He has run up to five parallel projects spanning AWS, Azure, and Firebase. Full background on LinkedIn: https://linkedin.com/in/kenimo49',
+      'Ken Imoto, the representative member, is a software engineer. He started in robot control, moved on to Android and web app development, and now works on building the systems that keep AI agents running reliably, and on writing books about what he learns. Full background on LinkedIn: https://www.linkedin.com/in/kenimo49',
   },
 ];
 

@@ -10,7 +10,7 @@ import Header from '../../components/Header.astro';
 import TopSection from '../../components/TopSection.astro';
 import Footer from '../../components/Footer.astro';
 import { services, type Service } from '../../data/services';
-import { productMetrics, PRODUCT_LP_IDS, type Metric, type MeasuredMetric } from '../../data/product-metrics';
+import { productMetrics, PRODUCT_LP_IDS, SOURCE_LABELS, type Metric, type MeasuredMetric } from '../../data/product-metrics';
 
 /** 画面の画像 (public/images/ 配下、本番を撮ったもの) */
 const SCREENSHOTS: Record<string, string> = {
@@ -53,6 +53,10 @@ function section(heading: string): { paragraphs: string[]; items: string[] } {
 }
 
 const overview = section('概要');
+/** 01 の頭に置く中身 (使い方・何が分かるか)。概要の最初の段落はヒーローの説明と同じなので、使い方があるときは 01 に出さない */
+const usage = section('使い方');
+const aboutLead = usage.paragraphs[0] ?? overview.paragraphs[0] ?? service.summary;
+const aboutParagraphs = usage.paragraphs.length > 0 ? [...usage.paragraphs.slice(1), ...overview.paragraphs.slice(1)] : overview.paragraphs.slice(1);
 const features = section('特徴');
 const audience = section('対象');
 
@@ -75,7 +79,7 @@ function periodLabel(m: MeasuredMetric): string {
 
 function fetchedLabel(m: MeasuredMetric): string {
   const f = ymd(m.fetchedAt);
-  return `${f.y}年${f.m}月${f.d}日に${m.source}から取得`;
+  return `${f.y}年${f.m}月${f.d}日に${SOURCE_LABELS[m.source]}から取得`;
 }
 
 function valueLabel(m: Metric): { value: string; unit: string } {
@@ -170,8 +174,8 @@ const pageSchema = {
 
     <section class="pb-24">
       <div class="mx-auto max-w-7xl px-6 lg:px-12">
-        <TopSection id="about" num="01" title="何をするものか" lead={overview.paragraphs[0] ?? service.summary}>
-          {overview.paragraphs.slice(1).map((p) => (
+        <TopSection id="about" num="01" title="何をするものか" lead={aboutLead}>
+          {aboutParagraphs.map((p) => (
             <p class="mb-6 text-sm leading-[1.9] text-ink [word-break:auto-phrase]">{p}</p>
           ))}
           <ul class="grid gap-3">
@@ -183,7 +187,7 @@ const pageSchema = {
 
         <TopSection id="audience" num="02" title='誰に<br class="hidden md:inline" />向けたものか' lead={audience.paragraphs[0] ?? service.target} />
 
-        <TopSection id="numbers" num="03" title="数字" lead="アクセス・検索・売上と利益を、月ごとにそのまま出しています。0円の月も 0円と書きます。">
+        <TopSection id="numbers" num="03" title="数字" lead="アクセスと検索、売上と利益を、月ごとにそのまま出しています。0円の月も 0円と書きます。">
           {latest ? (
             <div>
               <h3 style={serif} class="mb-3 text-sm font-bold text-ink tracking-normal">
@@ -262,16 +266,14 @@ const pageSchema = {
           )}
         </TopSection>
 
-        <TopSection id="llmo" num="04" title="LLMO の効果" lead="AI 検索への最適化（LLMO）の効果も、ここに出していきます。">
-          <ul class="grid gap-5 sm:grid-cols-2">
+        {/* 数字がない間は中身を出さず、測る予定の項目名だけを並べる */}
+        <TopSection id="llmo" num="04" title="LLMO の効果" lead={`AI 検索への最適化（LLMO）の効果として、次の${metrics.llmo.length}つを測る予定です。`}>
+          <ul class="list-disc pl-5 text-sm leading-[1.9] text-ink">
             {metrics.llmo.map((slot) => (
-              <li class="border border-dashed border-line px-5 py-5">
-                <p class="text-sm text-ink">{slot.label}</p>
-                <p class="mt-4 font-mono text-xs tracking-[0.08em] text-muted">測定の準備中</p>
-                <p class="mt-2 text-xs leading-[1.8] text-muted [word-break:auto-phrase]">{slot.description}</p>
-              </li>
+              <li>{slot.label}</li>
             ))}
           </ul>
+          <p class="mt-4 text-sm leading-[1.9] text-muted">測定を始めたら、ここに月ごとに載せます。</p>
         </TopSection>
 
         {metrics.status?.kind === 'for-sale' && (

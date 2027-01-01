@@ -16,8 +16,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   {cards.map((card) => (
     <a
       href={card.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={card.external === false ? undefined : '_blank'}
+      rel={card.external === false ? undefined : 'noopener noreferrer'}
       class="group block bg-surface border border-line hover:border-muted transition-colors"
     >
       <img

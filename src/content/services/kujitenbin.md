@@ -19,8 +19,10 @@ kind: project
 
 ## 技術スタック
 
-- Astro + Tailwind
-- Cloudflare Workers
+- Astro 7 + Tailwind CSS 4 の静的サイト
+- Cloudflare Workers Static Assets で配信（worker.js でセキュリティヘッダを付ける）
+- くじの等級表はリポジトリ内のデータファイルで持ち、計算はビルド時とブラウザ内だけで行う
+- テストは Vitest
 - 実装は loop-dev-ops（issue 駆動の AI 実装ループ）
 
 ## 特徴

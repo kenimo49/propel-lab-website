@@ -1,0 +1,301 @@
+---
+/**
+ * 自社プロダクトの LP の型 (/products/<id>/)。
+ * 中身は services.ts と src/content/services/<id>.md、数字は src/data/product-metrics.ts から引く。
+ * 数字の欄は「いつの数字か」を必ず横に出す。取れていない数字は「未計測」と出す。
+ */
+import { getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import TopSection from '../../components/TopSection.astro';
+import Footer from '../../components/Footer.astro';
+import { services, type Service } from '../../data/services';
+import { productMetrics, PRODUCT_LP_IDS, type Metric, type MeasuredMetric } from '../../data/product-metrics';
+
+/** 画面の画像 (public/images/ 配下、本番を撮ったもの) */
+const SCREENSHOTS: Record<string, string> = {
+  kujitenbin: 'kujitenbin-lottery-ev.jpg',
+};
+
+/** 譲渡・事業の相談の宛先 */
+const DEAL_EMAIL = 'imoto@propel-lab.co.jp';
+
+export function getStaticPaths() {
+  return services
+    .filter((s) => s.kind === 'project' && PRODUCT_LP_IDS.includes(s.id))
+    .map((s) => ({ params: { id: s.id }, props: { service: s } }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+const entry = await getEntry('services', service.id);
+if (!entry) throw new Error(`src/content/services/${service.id}.md がありません`);
+const metrics = productMetrics[service.id];
+if (!metrics) throw new Error(`product-metrics.ts に ${service.id} がありません`);
+
+/** md の「## 見出し」の下を、段落と箇条に分けて返す */
+function section(heading: string): { paragraphs: string[]; items: string[] } {
+  const body = entry!.body ?? '';
+  const parts = body.split(/^## /m);
+  const part = parts.find((p) => p.startsWith(`${heading}\n`));
+  if (!part) return { paragraphs: [], items: [] };
+  const lines = part.split('\n').slice(1);
+  const items = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2).trim());
+  const paragraphs = lines
+    .filter((l) => l.trim() && !l.startsWith('- ') && !l.startsWith('#'))
+    .map((l) => l.trim());
+  return { paragraphs, items };
+}
+
+const overview = section('概要');
+const features = section('特徴');
+const audience = section('対象');
+const stack = section('技術スタック');
+
+const serif = "font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif";
+
+function ymd(d: string): { y: number; m: number; d: number } {
+  const [y, m, dd] = d.split('-').map(Number);
+  return { y, m, d: dd };
+}
+
+/** 2026-12-21〜2026-12-31 → 2026年12月21日〜31日 */
+function periodLabel(m: MeasuredMetric): string {
+  const s = ymd(m.period.start);
+  const e = ymd(m.period.end);
+  const head = `${s.y}年${s.m}月${s.d}日`;
+  if (s.y === e.y && s.m === e.m) return `${head}〜${e.d}日`;
+  if (s.y === e.y) return `${head}〜${e.m}月${e.d}日`;
+  return `${head}〜${e.y}年${e.m}月${e.d}日`;
+}
+
+function fetchedLabel(m: MeasuredMetric): string {
+  const f = ymd(m.fetchedAt);
+  return `${f.y}年${f.m}月${f.d}日に${m.source}から取得`;
+}
+
+function valueLabel(m: Metric): { value: string; unit: string } {
+  if (m.status === 'unmeasured') return { value: '未計測', unit: '' };
+  if (m.unit === '円') return { value: `${m.value < 0 ? '−' : ''}${Math.abs(m.value).toLocaleString('ja-JP')}`, unit: '円' };
+  return { value: m.value.toLocaleString('ja-JP'), unit: m.unit };
+}
+
+function monthLabel(month: string): string {
+  const [y, m] = month.split('-').map(Number);
+  return `${y}年${m}月`;
+}
+
+const latest = metrics.months[0];
+const launched = ymd(metrics.launchedAt);
+
+const traffic = latest
+  ? [
+      { label: '月のアクセス数', sub: 'セッション', metric: latest.sessions },
+      { label: '検索での表示回数', sub: 'Google 検索', metric: latest.searchImpressions },
+      { label: 'AI 検索から来た数', sub: 'ChatGPT・Perplexity など', metric: latest.aiReferrals },
+    ]
+  : [];
+const money = latest
+  ? [
+      { label: '売上', sub: '月の合計', metric: latest.revenue },
+      { label: '利益', sub: '売上 − 記録にある費用', metric: latest.profit },
+    ]
+  : [];
+const secondary = latest ? [{ label: '検索からのクリック数', metric: latest.searchClicks }] : [];
+
+const screenshot = SCREENSHOTS[service.id];
+const siteUrl = service.external_url ?? '';
+const title = `${service.name} — ${service.category} | 合同会社Propel-Lab`;
+const description = `${service.name}は合同会社Propel-Labが作って運用している${service.category}です。何をするものか、技術構成、画面と、月ごとのアクセス数・検索での表示回数・売上と利益を載せています。`;
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `https://propel-lab.co.jp/products/${service.id}/#webpage`,
+  url: `https://propel-lab.co.jp/products/${service.id}/`,
+  name: title,
+  description,
+  inLanguage: 'ja',
+  isPartOf: { '@id': 'https://propel-lab.co.jp/#website' },
+  publisher: { '@id': 'https://propel-lab.co.jp/#org' },
+  mainEntity: { '@id': `https://propel-lab.co.jp/#service-${service.id}` },
+  about: { '@id': `https://propel-lab.co.jp/#service-${service.id}` },
+};
+---
+
+<Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <Header />
+  <main class="bg-paper">
+    <section class="pt-32 pb-12 lg:pt-40">
+      <div class="mx-auto max-w-7xl px-6 lg:px-12">
+        <p class="font-mono text-xs tracking-[0.08em] text-muted">
+          <a href={`${base}#products`} class="hover:text-jade-text transition-colors">自社プロダクト</a>
+          <span class="mx-2">/</span>{service.platforms?.[0] ?? service.id}
+        </p>
+        <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_520px] lg:items-center lg:gap-16">
+          <div class="min-w-0">
+            {metrics.status && (
+              <p class="inline-block border border-ink px-3 py-1 text-xs text-ink" data-product-status={metrics.status.kind}>
+                {metrics.status.label}
+              </p>
+            )}
+            <h1 style={serif} class="mt-5 text-[clamp(32px,5vw,56px)] leading-[1.3] font-bold text-ink tracking-normal">{service.name}</h1>
+            <p class="mt-2 text-sm text-muted">{service.category}</p>
+            <p class="mt-6 max-w-[620px] text-[16px] leading-[2] text-ink [word-break:auto-phrase]">{service.summary}</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={siteUrl} target="_blank" rel="noopener noreferrer" class="inline-block bg-ink px-6 py-3 text-sm text-paper transition-colors hover:bg-ink-soft">{service.name}を開く</a>
+              <a href={`${base}#contact`} class="inline-block border border-line px-6 py-3 text-sm text-ink transition-colors hover:border-muted">譲渡の相談</a>
+            </div>
+          </div>
+          {screenshot && (
+            <figure class="min-w-0">
+              <img
+                src={`${base}images/${screenshot}`}
+                alt={`${service.name}の画面`}
+                width="1200"
+                height="675"
+                class="block w-full aspect-video object-cover object-top border border-line"
+              />
+              <figcaption class="mt-2 font-mono text-xs tracking-[0.08em] text-muted">{service.platforms?.[0]} の画面</figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-24">
+      <div class="mx-auto max-w-7xl px-6 lg:px-12">
+        <TopSection id="about" num="01" title="何をするものか" lead={overview.paragraphs[0] ?? service.summary}>
+          {overview.paragraphs.slice(1).map((p) => (
+            <p class="mb-6 text-sm leading-[1.9] text-ink [word-break:auto-phrase]">{p}</p>
+          ))}
+          <ul class="grid gap-3">
+            {features.items.map((item) => (
+              <li class="bg-surface border border-line px-5 py-4 text-sm leading-[1.9] text-ink [word-break:auto-phrase]">{item}</li>
+            ))}
+          </ul>
+        </TopSection>
+
+        <TopSection id="audience" num="02" title='誰に<br class="hidden md:inline" />向けたものか' lead={audience.paragraphs[0] ?? service.target} />
+
+        <TopSection id="stack" num="03" title="技術構成" lead="リポジトリの package.json と README で確かめた構成です。">
+          <ul class="border-t border-line">
+            {stack.items.map((item) => (
+              <li class="border-b border-line py-3 text-sm leading-[1.9] text-ink [word-break:auto-phrase]">{item}</li>
+            ))}
+          </ul>
+        </TopSection>
+
+        <TopSection id="numbers" num="04" title="数字" lead="アクセス・検索・売上と利益を、月ごとにそのまま出しています。0円の月も 0円と書きます。">
+          {latest ? (
+            <div>
+              <h3 style={serif} class="mb-3 text-sm font-bold text-ink tracking-normal">
+                {monthLabel(latest.month)}
+                <span class="ml-2 font-normal text-muted">（{launched.m}月{launched.d}日の公開から）</span>
+              </h3>
+              <ul class="grid gap-5 sm:grid-cols-3">
+                {traffic.map((t) => {
+                  const v = valueLabel(t.metric);
+                  return (
+                    <li class="bg-surface border border-line px-5 py-5" data-metric>
+                      <p class="text-sm text-ink">{t.label}</p>
+                      <p class="text-xs text-muted">{t.sub}</p>
+                      <p class="mt-4 font-mono text-ink">
+                        <span class="text-[40px] leading-none">{v.value}</span>
+                        {v.unit && <span class="ml-1 text-sm">{v.unit}</span>}
+                      </p>
+                      {t.metric.status === 'measured' ? (
+                        <>
+                          <p class="mt-4 text-xs text-ink" data-metric-period>{periodLabel(t.metric)}</p>
+                          <p class="text-xs text-muted">{fetchedLabel(t.metric)}</p>
+                          {t.metric.note && <p class="mt-2 text-xs leading-[1.8] text-muted [word-break:auto-phrase]">{t.metric.note}</p>}
+                        </>
+                      ) : (
+                        <p class="mt-4 text-xs leading-[1.8] text-muted">{t.metric.reason}</p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <ul class="mt-5 grid gap-5 sm:grid-cols-2">
+                {money.map((t) => {
+                  const v = valueLabel(t.metric);
+                  return (
+                    <li class="bg-paper border border-line px-5 py-5" data-metric>
+                      <p class="text-sm text-ink">{t.label}</p>
+                      <p class="text-xs text-muted">{t.sub}</p>
+                      <p class="mt-4 font-mono text-ink">
+                        <span class="text-[40px] leading-none">{v.value}</span>
+                        {v.unit && <span class="ml-1 text-sm">{v.unit}</span>}
+                      </p>
+                      {t.metric.status === 'measured' ? (
+                        <>
+                          <p class="mt-4 text-xs text-ink" data-metric-period>{periodLabel(t.metric)}</p>
+                          <p class="text-xs text-muted">{fetchedLabel(t.metric)}</p>
+                          {t.metric.note && <p class="mt-2 text-xs leading-[1.8] text-muted [word-break:auto-phrase]">{t.metric.note}</p>}
+                        </>
+                      ) : (
+                        <p class="mt-4 text-xs leading-[1.8] text-muted">{t.metric.reason}</p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <dl class="mt-5 border-t border-line">
+                {secondary.map((t) => {
+                  const v = valueLabel(t.metric);
+                  return (
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-3 text-sm">
+                      <dt class="text-ink">{t.label}</dt>
+                      <dd class="text-right">
+                        <span class="font-mono text-ink">{v.value}{v.unit && ` ${v.unit}`}</span>
+                        {t.metric.status === 'measured' && (
+                          <span class="ml-3 text-xs text-muted">{periodLabel(t.metric)}・{fetchedLabel(t.metric)}</span>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+          ) : (
+            <p class="text-sm text-muted">まだ数字がありません。</p>
+          )}
+        </TopSection>
+
+        <TopSection id="llmo" num="05" title="LLMO の効果" lead="AI 検索への最適化（LLMO）の効果も、ここに出していきます。">
+          <ul class="grid gap-5 sm:grid-cols-2">
+            {metrics.llmo.map((slot) => (
+              <li class="border border-dashed border-line px-5 py-5">
+                <p class="text-sm text-ink">{slot.label}</p>
+                <p class="mt-4 font-mono text-xs tracking-[0.08em] text-muted">測定の準備中</p>
+                <p class="mt-2 text-xs leading-[1.8] text-muted [word-break:auto-phrase]">{slot.description}</p>
+              </li>
+            ))}
+          </ul>
+        </TopSection>
+
+        {metrics.status?.kind === 'for-sale' && (
+          <TopSection id="deal" num="06" title="譲渡の相談" lead={`${service.name}は、売却を検討しています。譲渡についてのご相談を受けています。`}>
+            <div class="bg-surface border border-line px-6 py-5">
+              <p class="text-sm text-ink">メールでご連絡ください。</p>
+              <p class="mt-2 font-mono text-[15px] text-ink select-all">{DEAL_EMAIL}</p>
+              <p class="mt-4">
+                <a href={`${base}#contact`} class="text-sm text-jade-text underline-offset-4 hover:underline">お問い合わせの欄へ →</a>
+              </p>
+            </div>
+          </TopSection>
+        )}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

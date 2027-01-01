@@ -13,6 +13,7 @@ import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { services } from '../data/services';
+import { PRODUCT_LP_IDS } from '../data/product-metrics';
 import { serviceSchemas, llmoAuditServiceSchema } from '../lib/schemas';
 import { faqSchemaJa } from '../lib/faq-schema';
 
@@ -25,9 +26,15 @@ const supportItems = [
 ];
 
 // 02 自社プロダクト: 名前と URL は services.ts から引く (説明の短い言い方だけここで持つ)
+// 自社の LP (/products/<id>/) があるものは、外部サイトでなく LP へ送る
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
 function fromServices(id: string, image: string, caption: string): TopCard {
   const s = services.find((x) => x.id === id);
   if (!s || !s.external_url) throw new Error(`services.ts に ${id} の external_url がありません`);
+  if (PRODUCT_LP_IDS.includes(id)) {
+    return { name: s.name, caption, href: `${base}products/${id}/`, external: false, image, alt: `${s.name}の画面` };
+  }
   return { name: s.name, caption, href: s.external_url, image, alt: `${s.name}の画面` };
 }
 

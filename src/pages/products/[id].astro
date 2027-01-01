@@ -198,7 +198,7 @@ const pageSchema = {
 
         <TopSection id="audience" num="02" title='誰に<br class="hidden md:inline" />向けたものか' lead={audience.paragraphs[0] ?? service.target} />
 
-        <TopSection id="numbers" num="03" title="数字" lead="アクセスと検索、売上と利益を、月ごとにそのまま出しています。0円の月も 0円と書きます。">
+        <TopSection id="numbers" num="03" title="数字" lead="AI で回しているプロダクトが、どれだけ見られ、いくら稼いでいるかを月ごとに出しています。技術サポートで同じやり方を勧めるときの根拠にするので、0円の月も 0円のまま書きます。">
           {latest ? (
             <div>
               <h3 style={serif} class="mb-3 text-sm font-bold text-ink tracking-normal">
@@ -278,7 +278,7 @@ const pageSchema = {
         </TopSection>
 
         {/* 数字がない間は中身を出さず、測る予定の項目名だけを並べる */}
-        <TopSection id="llmo" num="04" title="LLMO の効果" lead={`AI 検索への最適化（LLMO）の効果として、次の${metrics.llmo.length}つを測る予定です。`}>
+        <TopSection id="llmo" num="04" title="LLMO の効果" lead={`AI 検索（ChatGPT や Perplexity など）に正しく拾われるようにするのが LLMO です。効いたかどうかを上の「AI 検索から来た数」だけで決めないよう、次の${metrics.llmo.length}つも測る予定です。`}>
           <ul class="list-disc pl-5 text-sm leading-[1.9] text-ink">
             {metrics.llmo.map((slot) => (
               <li>{slot.label}</li>

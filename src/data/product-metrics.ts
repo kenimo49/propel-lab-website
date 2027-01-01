@@ -177,7 +177,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessions',
           fetchedAt: '2027-01-01',
-          note: '公開した日の数字です。参照元はすべて直接 (direct) で、国別では米国が11件。ボット（自動のアクセス）が混ざっている可能性があります',
+          note: '公開した日の数字です。ボット（自動のアクセス）が混ざっている可能性があります',
         },
         aiReferrals: {
           status: 'measured',
@@ -238,7 +238,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessions',
           fetchedAt: '2027-01-01',
-          note: '参照元は直接 (direct) が114件。国別では米国が75件。ボット（自動のアクセス）が混ざっている可能性があります',
+          note: 'ボット（自動のアクセス）が混ざっている可能性があります',
         },
         aiReferrals: {
           status: 'measured',
@@ -275,7 +275,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'marketing-ops',
           sourceDetail: 'marketing-ops の商品別の収支 (get_money) に売上の記録なし。広告・アフィリエイト・課金は置いていない',
           fetchedAt: '2027-01-01',
-          note: '無料の Web アプリで、広告も課金もありません。法人プランは準備中です',
+          note: '広告も課金も置いていません',
         },
         profit: {
           status: 'measured',
@@ -315,7 +315,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessions',
           fetchedAt: '2027-01-01',
-          note: '国別ではシンガポールからの262件を含みます。シンガポールからのアクセスは、ほかの自社サイトではボット（自動のアクセス）が多くを占めています',
+          note: 'ボット（自動のアクセス）が一部混ざっていると見ています',
         },
         aiReferrals: {
           status: 'measured',
@@ -325,7 +325,6 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessionSource 別 sessions のうち AI_REFERRAL_SOURCES に当たるもの。gemini.google.com 20・chatgpt.com 8・perplexity.ai 3',
           fetchedAt: '2027-01-01',
-          note: 'Gemini から20件、ChatGPT から8件、Perplexity から3件',
         },
         searchImpressions: {
           status: 'measured',
@@ -375,7 +374,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessions',
           fetchedAt: '2027-01-01',
-          note: '国別ではシンガポールからの188件を含みます。シンガポールからのアクセスは、ほかの自社サイトではボット（自動のアクセス）が多くを占めています',
+          note: 'ボット（自動のアクセス）が一部混ざっていると見ています',
         },
         aiReferrals: {
           status: 'measured',
@@ -385,7 +384,6 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessionSource 別 sessions のうち AI_REFERRAL_SOURCES に当たるもの。chatgpt.com 5・gemini.google.com 4',
           fetchedAt: '2027-01-01',
-          note: 'ChatGPT から5件、Gemini から4件',
         },
         searchImpressions: {
           status: 'measured',
@@ -453,7 +451,7 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessions',
           fetchedAt: '2027-01-01',
-          note: '参照元は直接 (direct) が539件。国別ではシンガポールが235件で最も多く、ボット（自動のアクセス）がかなり混ざっていると見ています',
+          note: 'ボット（自動のアクセス）がかなり混ざっていると見ています',
         },
         aiReferrals: {
           status: 'measured',
@@ -463,7 +461,6 @@ export const productMetrics: Record<string, ProductMetrics> = {
           source: 'GA4',
           sourceDetail: 'GA4 Data API の sessionSource 別 sessions のうち AI_REFERRAL_SOURCES に当たるもの。perplexity.ai 3',
           fetchedAt: '2027-01-01',
-          note: 'Perplexity から3件',
         },
         searchImpressions: {
           status: 'measured',

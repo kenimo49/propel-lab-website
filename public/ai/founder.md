@@ -25,8 +25,8 @@ The three are run as one loop: a book describes a method, a product makes it usa
 
 ## Publishing
 
-- 39 Kindle books in Japanese, English, Portuguese and Spanish (as of December 2026)
-- Commercially published: 『MCP実践セキュリティ』 (Impress NextPublishing, October 2026)
+- 39 Kindle books in Japanese, English, Portuguese and Spanish (as of January 1, 2027)
+- Commercially published: 『MCP実践セキュリティ』 (Impress / OnDeck Books, October 2026)
 - Recorded course: Advanced RAG実践 — RAG to knowledge graphs and GraphRAG (Coloso; pre-sale since December 2026, videos from March 2027): https://coloso.jp/products/softwareengineer-imoto-jp
 - Full catalog: https://kenimoto.dev/ja/books/
 

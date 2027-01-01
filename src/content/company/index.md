@@ -17,20 +17,15 @@ title: 会社概要 — 合同会社 Propel-Lab
 
 ## ミッション
 
-仕組みとエンジニアリングの力で、次世代の経営モデルを構築する
+AI で、仕事の仕組みをつくる。
 
 ## 事業内容
 
-1. **LearningMate** — LLM活用の教育コンテンツ企画・制作・販売
-2. **AI-Loop** — SNS運用自動化・コンテンツマーケティング支援
-3. **AutoCrew** — LLMによる自動実行エージェント構成・業務最適化
-4. **KaoriQ** — AI駆動EC自動運用（[kaoriq.com](https://kaoriq.com/) — 性格診断×香水データベースの自律運用）
-5. **mypcrig** — AI駆動コンテンツメディア（[mypcrig.com](https://mypcrig.com/) — PC選定ガイドの自律運用）
-6. **legacydram** — AI駆動キュレーションメディア（[legacydram.com](https://legacydram.com/) — ウィスキー×エンジニアの人物軸キュレーション）
-7. **Yureru** — 感動の構造化と音楽化プロジェクト（バーチャルシンガー Yumei / Silk Reign）
-8. **kusamitori** — 文章チェック Web アプリ（[kusamitori.com](https://kusamitori.com/) — 日本語の文章の「AIっぽく読まれる所」を理由・根拠・直し方つきで示す）
-9. **くじ天秤** — 宝くじの期待値比較 Web アプリ（[kujitenbin.com](https://kujitenbin.com/) — 「当てない、比べる」。期待値と確率を比べる）
-10. **コトイシ** — エンジニアの法則・名言辞典（[kotoishi.com](https://kotoishi.com/) — 出典までさかのぼって確かめたものだけを載せる）
+1. **技術サポート** — AI による業務の自動化、コンテンツの宣伝戦略、LLMO（AI 検索への最適化）、プロダクトの技術構成の相談。助言だけでなく開発まで受けます。LLMO 診断（[/llmo-audit/](https://propel-lab.co.jp/llmo-audit/)）もここに含みます。
+2. **自社プロダクト** — 自社で作って運用している Web アプリとメディア。月ごとのアクセス数・売上は各ページに載せています。
+   - Web アプリ: [コトイシ](https://propel-lab.co.jp/products/kotoishi/)（エンジニアの法則・名言辞典）、[kusamitori](https://propel-lab.co.jp/products/kusamitori/)（文章チェック）、[くじ天秤](https://propel-lab.co.jp/products/kujitenbin/)（宝くじの期待値比較、売却検討中）
+   - AI で運用しているメディア: [mypcrig](https://propel-lab.co.jp/products/mypcrig/)（PC・GPU 選び）、[KaoriQ](https://propel-lab.co.jp/products/kaoriq/)（香水選び）、[legacydram](https://propel-lab.co.jp/products/legacydram/)（ウイスキーを人物から読む）
+3. **技術書・講座** — 試して確かめたことを本と講座にしています（[著書の一覧](https://kenimoto.dev/ja/books/)）。
 
 ## 代表者プロフィール
 
@@ -43,5 +38,4 @@ title: 会社概要 — 合同会社 Propel-Lab
 - [Zenn](https://zenn.dev/kenimo49)
 - [note](https://note.com/kenimo49)
 - [X](https://x.com/kenimo49)
-- [YouTube](https://youtube.com/@Yureru-s4n)
 - [著書](https://kenimoto.dev/ja/books/)

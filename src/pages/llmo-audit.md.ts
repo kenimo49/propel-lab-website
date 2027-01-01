@@ -43,7 +43,7 @@ AI検索における可視性・引用性の構造監査。1ドメイン・¥98,
 
 - 無料セルフチェック: llmo-checker (OSS) — https://github.com/open-llmo/llmo-checker
 - LLMOフレームワーク: https://llmoframework.com/
-- サービス一覧: https://propel-lab.co.jp/services/
+- 技術サポート: https://propel-lab.co.jp/#support
 `;
 
   return new Response(content, {

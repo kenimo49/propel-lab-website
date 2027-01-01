@@ -50,8 +50,8 @@ html {
 
 body {
   font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  color: var(--color-charcoal);
-  background-color: var(--color-cream);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -218,7 +218,7 @@ code, .font-mono {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-cream);
+  background: var(--color-paper);
 }
 
 ::-webkit-scrollbar-thumb {

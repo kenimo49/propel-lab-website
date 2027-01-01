@@ -1,6 +1,6 @@
 ---
 title: KaoriQ
-category: AI駆動EC自動運用
+category: 香水選びのメディア
 order: 5
 kind: project
 ---

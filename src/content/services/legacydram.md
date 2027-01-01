@@ -1,6 +1,6 @@
 ---
 title: legacydram
-category: AI駆動キュレーションメディア
+category: ウイスキーを人物から読むメディア
 order: 7
 kind: project
 ---

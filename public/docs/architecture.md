@@ -1,35 +1,32 @@
 # Propel-Lab — システム設計思想
 
-## 基本方針: 少数精鋭 × AIエージェント分業
+## 基本方針: 少ない人数で、AI に任せる所を分けて回す
 
-Propel-Labは「人間1人 + AIエージェント群」で企業を運営する新しい経営モデルを実践しています。
+Propel-Lab は、人が決めること（方針、公開前後の確かめ）と、AI に任せること（記事の企画・執筆・公開、コーディング、数字の集計）を分けて事業を回しています。技術サポートで提案するのは、この形で自社のプロダクトを回して効いた方法だけです。
 
 ## 設計原則
 
 ### 1. 単一データソース
-すべてのコンテンツは1箇所で管理し、HTML/Markdown/JSON-LDの3系統に自動出力します。
+コンテンツは1か所で管理し、HTML・Markdown・JSON-LD の3つの形で出します。このサイトでは、事業やプロダクトの情報を `src/data/` とコンテンツの Markdown に置き、ページ・JSON-LD・llms.txt を同じ中身からそろえます。
 
-### 2. LLMO（LLM Optimization）ファースト
-- 構造化データ（JSON-LD）で機械可読性を担保
-- Markdownエンドポイントでllm直読み対応
-- llms.txt でサイト全体をLLMに要約提供
+### 2. LLMO（LLM Optimization）を最初から入れる
+- 構造化データ（JSON-LD）で、機械が読める形にする
+- Markdown のエンドポイントで、LLM が直接読めるようにする
+- llms.txt で、サイト全体の要約を LLM に渡す
 
 ### 3. 静的サイト + エッジ配信
 - Astro（静的サイトジェネレーター）でビルド
-- GitHub Pagesでホスティング
-- JavaScriptゼロ（必要最小限のみ）
+- GitHub Pages でホスティング
+- JavaScript は必要な所だけ
 
-### 4. AIエージェント分業
-- コンテンツ制作: LLMエージェント
-- SNS運用: AI-Loop（自動投稿・分析）
-- コーディング: Claude Code
-- デザイン: AI生成 + 人間レビュー
+### 4. 数字は出どころと日付つき
+自社プロダクトのページに出す数字（アクセス数、検索での表示回数、売上と利益）は、期間・出どころ・取得した日を必ず横に出します。取れていない数字は 0 と書かず「未計測」と書きます。
 
-## URL.mdパターン
+## URL.md パターン
 
-Jeremy Howard提唱のllms.txt拡張として、全ページで「同じURLに.mdを付けるとMarkdownが返る」を実装。
+llms.txt（Jeremy Howard 提唱）の考え方を広げて、「同じ URL に .md を付けると Markdown が返る」形にしています。
 
 | 人間向け | LLM向け |
 |---------|---------|
-| /company | /company.md |
-| /products | /products.md |
+| /company/ | /company.md |
+| /#faq | /faq.md |

@@ -1,6 +1,6 @@
 # Propel-Lab — 全情報版
 
-> 合同会社 Propel-Lab（プロペルラボ）は、AI・LLM技術を活用した事業を展開する福岡発のテクノロジー企業です。「仕組みとエンジニアリングの力で、次世代の経営モデルを構築する」をミッションに掲げています。
+> 合同会社 Propel-Lab（プロペルラボ）は福岡の会社です。事業は3つで、AI による業務の自動化などの技術サポート、自社の Web アプリと AI で運用しているメディアの開発と運用、技術書・講座の執筆をしています。技術サポートで提案するのは、自社のプロダクトで実際に回して効いた方法だけです。
 
 ---
 
@@ -17,98 +17,85 @@
 
 ---
 
-## サービス・教材（LLMO診断 / 商品ラインナップ）
+## 01 技術サポート
 
-範囲と価格を先に明示し、商談なし・フォーム申込で完結するプロダクト化サービス。一覧: https://propel-lab.co.jp/services/
+相談の受け口: https://propel-lab.co.jp/#support（連絡は info@propel-lab.co.jp）。助言だけでなく、開発まで受けます。
 
-### Tier 0: llmo-checker（OSS・無料）
-- LLMO Score（0-100）でAI検索対応度をセルフチェックできるCLI
-- チェック項目: llms.txt / robots.txt AIクローラー姿勢 / JSON-LD / canonical・hreflang / メタ情報
-- GitHub: https://github.com/open-llmo/llmo-checker
+### AI による業務の自動化
+手作業で回している業務を、AI とスクリプトで自動で回るようにします。
 
-### Tier 1: LLMO診断レポート（¥98,000・税別）【主力サービス】
-- 範囲: 1ドメイン固定 / 納期: 申込から2週間 / 納品: PDFレポート + 改善チェックリスト
-- 内容: llmo-checker全ページスキャン、構造監査、AI引用実測（Perplexity/Claude/Gemini/ChatGPT 4エンジン × 5試行の引用率 + 競合Share of Voice）、CrUX実測、P0/P1/P2改善ロードマップ
-- GA4/Search Console閲覧権限の提供（任意）で精密診断へ無料アップグレード
-- 詳細・申込: https://propel-lab.co.jp/llmo-audit/
-- サンプルレポート（PDF・16ページ・全数値実測）: https://propel-lab.co.jp/files/llmo-audit-sample-legacydram.pdf
+### コンテンツの宣伝戦略
+作った仕組みやサービスを、届けたい人に見つけてもらうところまで手伝います。記事、本、SNS のどこに何を出すかを、実測のデータをもとに決めます。
 
-### Tier 2: 実装伴走（月額¥300,000・税別）
-- 月次再診断 + 改善実装支援 + 非同期の質問対応
-- 診断レポート購入者からの指名のみ受付（営業活動は行わない）
+### LLMO（AI 検索への最適化）
+サイトの構成と、AI 向けに中身をまとめた公開ファイルを整えて、ChatGPT や Perplexity などの AI 検索に会社や商品の情報が正しく出るようにします。
 
-### 商品ラインナップ（その他のサービス・教材）
+決まった形で受けるもの:
+- LLMO診断レポート（¥98,000・税別）: 1ドメイン、申込から2週間で PDF レポートを納品。構造の監査、Perplexity・Claude・Gemini・ChatGPT での引用の実測、優先度（P0/P1/P2）つきの直し方。詳細: https://propel-lab.co.jp/llmo-audit/
+- サンプルレポート（PDF・16ページ）: https://propel-lab.co.jp/files/llmo-audit-sample-legacydram.pdf
+- 実装伴走（月額¥300,000・税別）: 診断レポートを買った方から頼まれたときだけ受ける
+- LLMOウェブサイト構築ガイド（PDF教材・¥1,000・54ページ）: Astro・JSON-LD・llms.txt・URL.md の形で、AI 検索に拾われるサイトを自分で作る手順。詳細: https://propel-lab.co.jp/products/llmo-website-builder/
+- llmo-checker（OSS・無料）: サイトの AI 検索への対応を自分で確かめる CLI。https://github.com/open-llmo/llmo-checker
 
-#### LLMOウェブサイト構築ガイド（PDF教材） — ¥1,000
-- 概要: AI検索に引用されるサイトの構築手順を54ページにまとめたPDF教材。Astro + JSON-LD + llms.txt + URL.md パターンを実装ベースで解説
-- 対象: AI検索対応サイトを自分で構築したいエンジニア・サイト運営者
-- 提供形態: PDF即時ダウンロード（Stripe Payment Link）
-- 詳細: https://propel-lab.co.jp/products/llmo-website-builder/
-
-#### LearningMate — 教育コンテンツ
-- 概要: LLM活用の教育コンテンツ企画・制作・販売
-- プラットフォーム: Udemy, Zenn
-- 対象: エンジニア、AI活用を学びたい人
-- 技術: Claude Code, Context Engineering
+### プロダクトの技術構成の相談
+プロダクトの話を聞いて、社内で使う業務システムか、一般の人向けのサービスかに合わせて、技術構成を助言します。
 
 ---
 
-## 自社プロジェクト・LLMO実証ラボ
+## 02 自社プロダクト
 
-Propel-Lab が自社で運用しているプロジェクト群。LLMOフレームワーク・harness-ops の実証実験の場としても機能。
-
-### KaoriQ — AI駆動EC自動運用
-- 概要: LLMエージェントによるECサイトの自律運用 — コンテンツ生成・SEO・LLMO・商品キュレーションを完全自動化
-- 対象: EC事業者、D2Cブランド運営者
-- 技術: LLMエージェント, Shopify API, LLMO, harness-ops
-- サイト: https://kaoriq.com/
-
-### mypcrig — AI駆動コンテンツメディア
-- 概要: LLMエージェントによるPC選定メディアの自律運用 — 用途別ガイド・実機ベンチマーク・検索意図ドリブンの記事生成を完全自動化
-- 対象: AI開発者、ゲーマー、クリエイター、PC選定に迷うすべての人
-- 技術: LLMエージェント, GA4 + Search Console, harness-ops, iris-lab実機ベンチマーク
-- サイト: https://mypcrig.com/
-
-### legacydram — AI駆動キュレーションメディア
-- 概要: LLMエージェントによるウィスキーキュレーションメディアの自律運用 — 人物軸ストーリー・蒸留化学・銘柄選定を完全自動化
-- 対象: ウィスキー愛好者、エンジニア視点で趣味を深掘りしたい人
-- 技術: LLMエージェント, harness-ops, context-forge人物・銘柄DB, EN/JAバイリンガル
-- サイト: https://legacydram.com/
-
-### Yureru — 音楽・クリエイティブ
-- 概要: 感動の構造化と音楽化プロジェクト
-- キャラクター: Yumei（メイン）、Silk Reign（洋楽バラード）
-- 技術: Suno AI, Stable Diffusion, Canva, CapCut
-- YouTube: https://youtube.com/@Yureru-s4n
-
-### kusamitori（臭み取り）— 文章チェック Web アプリ
-- 概要: 貼った日本語の文章（メール・報告書など、8,000字まで）から「AIっぽく読まれる所」を見つけ、1件ずつ「なぜそう読まれるか」「根拠（強さのラベルつき）」「直し方」を示す。直すかは本人が選ぶ。AI が書いたかの判定はしない（AI 率は出さない）
-- 指摘の型: 117種（10分類）。根拠の強さは 計測 42 / 一次資料 3 / 作者の運用 72 のラベルで区別。出典 20（うち日本語向けの OSS 13）
-- 貼った文章はブラウザの外に出さない（サーバーにも AI にも送らない）
-- 例文: 社内5・社外5の10場面（報告・議事録・お詫び・提案など）、場面ごとのページあり
-- 料金: 無料（2026年12月20日公開）。法人プランは準備中
-- 対象: メール・報告書・提案書を書く会社員、文章が AI っぽいと言われた人
-- 技術: Astro + Tailwind, Cloudflare Pages, 正規表現と辞書による検出（ブラウザ内）, Pages Functions + D1（アンケートと関心登録のみ）, loop-dev-ops
-- サイト: https://kusamitori.com/
-
-### くじ天秤（kujitenbin）— 宝くじの期待値比較 Web アプリ
-- 概要: 「当てない、比べる」。当選確率は上がらないと明記し、期待値と確率を比べて、買う回を決める材料を出す
-- 対象のくじ: ジャンボ系5種（バレンタイン・ドリーム・サマー・ハロウィン・年末）の本体とミニ、2022〜2026年の5年分
-- 機能: 金額の境目（1万円〜1億円）を選ぶと、その金額以上が出る確率でくじのカードが切り替わる。例: 年末ジャンボとミニは期待値がどちらも1枚約150円
-- 出典: 等級表は総務省の公開データ
-- 料金: 無料（2026年12月21日公開）
-- 対象: 宝くじを買う前に、どの回・どの種類を買うかを比べたい人
-- 技術: Astro + Tailwind, Cloudflare Workers, loop-dev-ops
-- サイト: https://kujitenbin.com/
+自社で作って運用しているもの。技術サポートで扱う仕組みは、まずここで試します。各ページに、月ごとのアクセス数・検索での表示回数・AI 検索から来た数・売上と利益を、取得した日つきで載せています（0円の月も 0円のまま）。
 
 ### コトイシ（kotoishi）— エンジニアの法則・名言辞典
 - 概要: エンジニアが仕事で出会う法則・原則・名言を、1つずつ出典までさかのぼって確かめ、確かめたものだけを載せる。確かめた日と原典の場所を書き、本人が言っていない言葉は誰の言葉かまで書く
-- 掲載: 日本語で9ページ（コンウェイの法則、銀の弾丸はない、YAGNI、DRY原則、単一責任の原則、技術的負債、ダニング=クルーガー効果、パーキンソンの法則、グッドハートの法則）。出典を確かめたものから順に追加
+- 掲載: 日本語で9ページから。出典を確かめたものから順に足す
 - 方針: 解説はお金で変えない（有料の枠には「PR」と書く）。原典はお金に関係なく必ず載せる
+- 言語: 日本語・英語・ポルトガル語・スペイン語
 - 料金: 無料（2027年1月1日公開）
-- 対象: 設計レビューや会議で法則・名言を持ち出され、元の意味と出典を確かめたいエンジニア
-- 技術: Astro, Cloudflare Workers Static Assets, 4言語（ja / en / pt / es）
-- サイト: https://kotoishi.com/
+- ページ: https://propel-lab.co.jp/products/kotoishi/ / サイト: https://kotoishi.com/
+
+### kusamitori（臭み取り）— 文章チェック Web アプリ
+- 概要: 貼った日本語の文章（8,000字まで）から「AIっぽく読まれる所」を見つけ、1件ずつ、なぜそう読まれるか、根拠（強さのラベルつき）、直し方を示す。直すかは本人が選ぶ。AI が書いたかの判定はしない
+- 貼った文章はブラウザの外に出さない（サーバーにも AI にも送らない）
+- 料金: 無料（2026年12月20日公開）。法人プランは準備中
+- ページ: https://propel-lab.co.jp/products/kusamitori/ / サイト: https://kusamitori.com/
+
+### くじ天秤（kujitenbin）— 宝くじの期待値比較 Web アプリ
+- 概要: 「当てない、比べる」。当選確率は上がらないと明記し、ジャンボ系5種とミニの2022〜2026年の期待値と確率を比べて、買う回を決める材料を出す。等級表は総務省の公開データ
+- 料金: 無料（2026年12月21日公開）
+- 状態: 売却検討中（譲渡に含めるもの: ドメイン、ソースコード、データ。相談は info@propel-lab.co.jp）
+- ページ: https://propel-lab.co.jp/products/kujitenbin/ / サイト: https://kujitenbin.com/
+
+### mypcrig — PC・GPU 選びのメディア
+- 概要: AI 開発、ゲーム、ノート PC、Mac、パーツなど用途ごとに、PC と GPU の選び方を載せる。用途と予算から構成の候補を出す診断、ブラウザで動くローカル LLM の速度の計測ツールもある
+- 運用: 記事の企画、執筆、公開と、検索とアクセスを見た次の企画は AI が回す。人が決めるのは編集の方針と公開後の確かめ
+- 記事: 日本語337本（2027年1月1日時点）。提供記事は載せない
+- ページ: https://propel-lab.co.jp/products/mypcrig/ / サイト: https://mypcrig.com/
+
+### KaoriQ — 香水選びのメディア
+- 概要: 5問の診断で自分の香りのタイプ（6つの系統）が分かり、香水の選び方・贈り方の記事を読める
+- 運用: 記事の企画、執筆、公開と、アクセスを見た次の企画は AI が回す
+- 記事: 日本語287本、英語75本（2027年1月1日時点）
+- ページ: https://propel-lab.co.jp/products/kaoriq/ / サイト: https://kaoriq.com/
+
+### legacydram — ウイスキーを人物から読むメディア
+- 概要: ウイスキーの銘柄を、蒸留所をつくった人・ブレンダー・所有者の決断から読み解く。人物・つくり方・飲み比べの3つに分けて載せる
+- 運用: 記事の企画、執筆、公開は AI が回す。「ベスト◯選」の並べ記事と提供記事は載せない
+- 記事: 日本語91本、英語93本（2027年1月1日時点）
+- ページ: https://propel-lab.co.jp/products/legacydram/ / サイト: https://legacydram.com/
+
+---
+
+## 03 技術書・講座
+
+試して分かったことを、本と講座にまとめて公開しています。
+
+- Kindle: 39冊（日本語・英語・ポルトガル語・スペイン語、2027年1月1日時点）
+- 商業出版: 『MCP実践セキュリティ』（インプレス（OnDeck Books）、2026年10月）
+- 動画講座: Advanced RAG実践 — RAG からナレッジグラフ・GraphRAG まで（Coloso、2026年12月から予約販売、動画は2027年3月から）
+- 主な本: ハーネス・エンジニアリング / 実践Claude Code / ナレッジグラフ活用大全 / MCP実践セキュリティ / LLMを「嘘つき」から「専門家」に変える技術 / エンジニアリング100の言葉 / なぜAI生成UIは全部青いのか / LLMO実践ガイド
+- 本の一覧: https://kenimoto.dev/ja/books/
+- Amazon 著者ページ: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
 
 ---
 
@@ -117,11 +104,11 @@ Propel-Lab が自社で運用しているプロジェクト群。LLMOフレー�
 ### 井本 賢（ken imoto）
 - 代表社員
 - エンジニア歴8年
-- 専門: Android/Web開発、ロボティクス、AIエージェント
+- 専門: AI エージェントと、それを安定して動かす仕組みづくり、RAG とナレッジグラフ、LLMO
 
 ### 実績
 - 元ロボットエンジニア: Pepper × SLAM（Aldebaran共同開発 / SoftBankイベント実稼働）
-- Kindle著者: 14冊（実践Claude Code / LLMO実践ガイド / ハーネスエンジニアリング 等。フルリストは llms.txt 参照）
+- 著書: Kindle 39冊（2027年1月1日時点）、商業出版『MCP実践セキュリティ』（インプレス、2026年10月）
 
 ### SNS・リンク
 - LinkedIn: https://linkedin.com/in/kenimo49
@@ -129,7 +116,6 @@ Propel-Lab が自社で運用しているプロジェクト群。LLMOフレー�
 - Zenn: https://zenn.dev/kenimo49
 - note: https://note.com/kenimo49
 - X: https://x.com/kenimo49
-- YouTube: https://youtube.com/@Yureru-s4n
 - Kindle: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
 
 ---
@@ -172,6 +158,9 @@ info@propel-lab.co.jp に、メールで相談の内容をお送りください�
 ## 詳細リソース
 - AI向け会社情報: https://propel-lab.co.jp/ai/company.md
 - AI向け事業情報: https://propel-lab.co.jp/ai/products.md
+- AI向け技術サポート詳細: https://propel-lab.co.jp/ai/services.md
+- AI向け自社プロダクト詳細: https://propel-lab.co.jp/ai/projects.md
+- AI向け技術書・講座: https://propel-lab.co.jp/ai/books.md
 - 設計思想: https://propel-lab.co.jp/docs/architecture.md
-- AI活用戦略: https://propel-lab.co.jp/docs/ai-strategy.md
+- AI活用の方針: https://propel-lab.co.jp/docs/ai-strategy.md
 - 技術スタック: https://propel-lab.co.jp/docs/tech-stack.md

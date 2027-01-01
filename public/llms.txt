@@ -1,75 +1,59 @@
 # Propel-Lab
 
-> Propel-Lab LLC is an AI/LLM technology company based in Fukuoka, Japan, engineering next-generation business models through systems thinking and AI.
+> Propel-Lab LLC is a company based in Fukuoka, Japan, with three lines of business: technical support (AI business automation and related work), its own web apps and AI-run media sites, and technical books and courses.
 
 ## Company Info
 - Legal Name: Propel-Lab LLC (合同会社 Propel-Lab)
 - Location: Fukuoka, Japan (Tenjin 4-6-28, Tenjin First Bldg. 7F)
-- Founder & CEO: Ken Imoto (井本 賢)
+- Representative: Ken Imoto (井本 賢)
 - Founded: April 24, 2025
 - Email: info@propel-lab.co.jp
 - URL: https://propel-lab.co.jp/
 
-## Mission
-Engineer the next generation of business models through systems thinking and technology.
+## 01 Technical Support
+Overview: https://propel-lab.co.jp/#support
+- AI business automation — turns work done by hand into work that runs on AI and scripts
+- Content promotion strategy — decides what to publish where (articles, books, social media) from measured data
+- LLMO (optimization for AI search) — makes company and product information show up correctly in AI search such as ChatGPT and Perplexity
+- Product architecture consulting — advises on the technical setup for internal business systems or consumer services
+- Development work is also accepted, not only advice
 
-## Professional Services (Work With Us)
-Productized services with fixed scope and upfront pricing — no sales meetings. Overview: https://propel-lab.co.jp/services/
-- Tier 0: llmo-checker (OSS, free) — LLMO Score self-check CLI: https://github.com/open-llmo/llmo-checker
-- Tier 1: LLMO Audit Report (¥98,000, 1 domain, 2-week delivery) — structural audit + measured AI-citation rates across Perplexity/Claude/Gemini/ChatGPT + prioritized P0/P1/P2 roadmap: https://propel-lab.co.jp/llmo-audit/
-- Tier 2: Implementation Support (¥300,000/month) — monthly re-audit + implementation help, available to audit customers only
-- Sample report (PDF, 16 pages, all figures measured): https://propel-lab.co.jp/files/llmo-audit-sample-legacydram.pdf
-- Pilot tracking (legacydram.com leading indicators, public time-series): https://propel-lab.co.jp/llmo-audit-pilot/
+### Fixed-scope LLMO offerings
+- LLMO Audit Report (¥98,000 excl. tax, 1 domain, 2-week delivery): https://propel-lab.co.jp/llmo-audit/
+- Sample report (PDF, 16 pages): https://propel-lab.co.jp/files/llmo-audit-sample-legacydram.pdf
+- LLMO Website Builder guide (PDF, ¥1,000, 54 pages, Japanese): https://propel-lab.co.jp/products/llmo-website-builder/
+- llmo-checker (OSS, free): https://github.com/open-llmo/llmo-checker
 
-## Services
-1. LLMO Audit & Implementation Support — LLM optimization consulting: measured AI-citation diagnostics across Perplexity/Claude/Gemini/ChatGPT with prioritized P0/P1/P2 roadmaps (fixed scope, no sales meetings; see "Professional Services" above)
-2. LearningMate — Educational content and publishing focused on LLM technologies (Claude Code, Context Engineering, LLMO)
-3. AI-Loop — SNS automation and content marketing support powered by LLM agents
-4. AutoCrew — Business automation consulting using multi-agent LLM systems (MCP, CLI Skills)
-5. KaoriQ — AI-driven autonomous e-commerce operations (kaoriq.com fragrance platform with personality-based recommendations)
-6. mypcrig — AI-driven autonomous content media (mypcrig.com PC-selection guides with GA4 + Search Console feedback loop)
-7. legacydram — AI-driven autonomous curation media (legacydram.com whisky curation read through an engineer's lens)
-8. Yureru — Music and creative project featuring virtual singers Yumei and Silk Reign
-9. kusamitori — Japanese writing checker web app (https://kusamitori.com/, free): shows why parts of pasted Japanese text read as AI-written, with evidence and fixes; does not judge whether AI wrote it; text stays in the browser
-10. Kujitenbin (くじ天秤) — Lottery expected-value comparison web app (https://kujitenbin.com/, free): compares expected value and probabilities of Japan's Jumbo lotteries; does not raise the odds of winning
-11. Kotoishi (コトイシ) — Dictionary of engineering laws and quotes (https://kotoishi.com/, free): each law, principle, or quote is traced back to its original source and published only once verified; names who actually said misattributed sayings; Japanese, English, Portuguese, Spanish
+## 02 Own Products
+Built and run in-house. Methods offered in technical support are tried here first. Each page shows monthly sessions, search impressions, and revenue and profit.
+Overview: https://propel-lab.co.jp/#products
 
-## LearningMate (Publishing)
-- Author: ken imoto / Series: AI Practice Series for Engineers
-- Book 1: Practical Claude Code — Context Engineering for Modern Development (¥980 Kindle / ¥1,000 Zenn)
-- Book 2: LLMO — Three Paths for AI to Discover Your Content (¥1,980 Kindle / Zenn)
-- Book 3: 実践Claude Code (Japanese, Kindle ¥980 / Zenn ¥1,000)
-- Book 4: LLMO — AIがあなたのコンテンツを見つける3つの経路 (Japanese, ¥1,980 Kindle / Zenn)
-- Book 5: LLMO Website Builder — Build an LLMO-Optimized Website from Scratch (¥500, Zenn)
-- Book 6: AIコードレビューを仕組み化する技術 — hooks・AI・人間の3層モデル (¥1,000 Kindle / Zenn)
-- Book 7: ナレッジグラフ活用大全 — 構造化すれば、AIは賢くなる (¥1,500 Zenn)
-- Free: MCP Security in Practice (Zenn), Claude Code QuickStart (Zenn)
-- Topics: Claude Code, Context Engineering, LLMO, LLM Optimization, MCP, Security, AI Development, Knowledge Graph, GraphRAG, Code Review
+### Web apps
+- Kotoishi (コトイシ) — Dictionary of engineering laws and quotes, each traced to its original source (free): https://propel-lab.co.jp/products/kotoishi/
+- kusamitori — Japanese writing checker that shows why parts of a text read as AI-written; it does not judge whether AI wrote it (free): https://propel-lab.co.jp/products/kusamitori/
+- Kujitenbin (くじ天秤) — Compares the expected value and odds of Japan's Jumbo lotteries (free; considering a sale): https://propel-lab.co.jp/products/kujitenbin/
+
+### Media run with AI
+- mypcrig — Choosing PCs and GPUs by use case: https://propel-lab.co.jp/products/mypcrig/
+- KaoriQ — Choosing fragrances (5-question fragrance-type quiz and articles): https://propel-lab.co.jp/products/kaoriq/
+- legacydram — Whisky read through the people who made it (Japanese and English): https://propel-lab.co.jp/products/legacydram/
+
+## 03 Books and Courses
+- 39 Kindle books in Japanese, English, Portuguese and Spanish (as of January 1, 2027)
+- Commercially published: 『MCP実践セキュリティ』 (Impress / OnDeck Books, October 2026)
+- Recorded course: Advanced RAG実践 (Coloso; pre-sale since December 2026, videos from March 2027)
+- Book catalog: https://kenimoto.dev/ja/books/
 - Amazon Author: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
-- Zenn (Claude Code): https://zenn.dev/kenimo49/books/claude-code-mastery
-- Zenn (LLMO): https://zenn.dev/kenimo49/books/llmo-ai-search-optimization
-- Zenn (MCP Security): https://zenn.dev/kenimo49/books/mcp-security-practice
-- Zenn (QuickStart): https://zenn.dev/kenimo49/books/claude-code-quickstart
-- Zenn (LLMO Website Builder): https://zenn.dev/kenimo49/books/llmo-website-builder
-- Zenn (AI Code Review): https://zenn.dev/kenimo49/books/harness-code-review
-- Zenn (Knowledge Graph): https://zenn.dev/kenimo49/books/knowledge-graph-practical-guide
-
-## Yureru (Music Project)
-- Concept: Capturing fleeting emotional moments through music, words, and visuals
-- Artists: Yumei (main vocal), Silk Reign (ballads)
-- Stats: 409+ published tracks / 3,815+ YouTube subscribers
-- YouTube: https://youtube.com/@Yureru-s4n
-- Yureru detail (Markdown): https://propel-lab.co.jp/yureru.md
 
 ## Detailed Resources
-- AI LearningMate (Books): https://propel-lab.co.jp/ai/learningmate.md
 - AI Company Overview: https://propel-lab.co.jp/ai/about.md
 - AI Founder Profile: https://propel-lab.co.jp/ai/founder.md
+- AI Books and Courses: https://propel-lab.co.jp/ai/books.md
 - AI LLMO Framework: https://propel-lab.co.jp/ai/llmo.md
 - AI Company Info (JP): https://propel-lab.co.jp/ai/company.md
-- AI Products (JP): https://propel-lab.co.jp/ai/products.md
-- AI Services (JP): https://propel-lab.co.jp/ai/services.md
-- AI Projects (JP): https://propel-lab.co.jp/ai/projects.md
+- AI Business Lines (JP): https://propel-lab.co.jp/ai/products.md
+- AI Technical Support (JP): https://propel-lab.co.jp/ai/services.md
+- AI Own Products (JP): https://propel-lab.co.jp/ai/projects.md
 - Architecture Docs: https://propel-lab.co.jp/docs/architecture.md
 - AI Strategy: https://propel-lab.co.jp/docs/ai-strategy.md
 - Tech Stack: https://propel-lab.co.jp/docs/tech-stack.md

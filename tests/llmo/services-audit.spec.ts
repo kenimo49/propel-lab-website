@@ -1,39 +1,6 @@
 import { url } from '../helpers';
 import { test, expect } from '@playwright/test';
 
-test.describe('/services サービスハブ', () => {
-  test('ページが表示され、3 Tier の価格が明示されている', async ({ page }) => {
-    await page.goto(url('/services/'));
-    await expect(page.locator('h1')).toContainText('サービス・教材');
-    const body = await page.locator('body').textContent();
-    expect(body).toContain('無料');
-    expect(body).toContain('¥98,000');
-    expect(body).toContain('¥300,000');
-  });
-
-  test('診断LPへの1クリック導線がある', async ({ page }) => {
-    await page.goto(url('/services/'));
-    const link = page.locator('a[href$="/llmo-audit/"]').first();
-    await expect(link).toBeVisible();
-  });
-
-  test('サンプルレポートPDFへの導線がある', async ({ page }) => {
-    await page.goto(url('/services/'));
-    const link = page.locator('a[href$="llmo-audit-sample-legacydram.pdf"]').first();
-    await expect(link).toBeVisible();
-  });
-
-  test('/services.md がMarkdownで返る', async ({ request }) => {
-    const res = await request.get(url('/services.md'));
-    expect(res.status()).toBe(200);
-    expect(res.headers()['content-type']).toContain('text/markdown');
-    const text = await res.text();
-    expect(text).toContain('LLMO診断レポート');
-    expect(text).toContain('¥98,000');
-    expect(text).toContain('LearningMate');
-  });
-});
-
 test.describe('/llmo-audit 診断LP', () => {
   test('ページが表示され、価格・納期・範囲が明示されている', async ({ page }) => {
     await page.goto(url('/llmo-audit/'));
@@ -85,19 +52,17 @@ test.describe('/llmo-audit 診断LP', () => {
   });
 });
 
-test.describe('サービス導線', () => {
-  // 2027-01 のトップ作り直しでヘッダーのナビは「本・講座 / アプリ / メディア / 会社概要 / お問い合わせ」になった。
-  // /services/ への導線はフッターに残している。
-  test('フッターに「サービス・教材」ナビがある', async ({ page }) => {
+test.describe('LLMO 診断への導線', () => {
+  // 2027-01 に /services/ を外した。LLMO 診断は技術サポートの受け方の1つとして、フッターから1クリックで行ける
+  test('フッターに「LLMO 診断」のリンクがある', async ({ page }) => {
     await page.goto(url('/'));
-    const nav = page.locator('footer a[href$="/services/"]').first();
-    await expect(nav).toHaveText('サービス・教材');
+    const nav = page.locator('footer a[href$="/llmo-audit/"]').first();
+    await expect(nav).toHaveText('LLMO 診断');
   });
 
-  test('llms.txt にサービス導線が含まれる', async ({ request }) => {
+  test('llms.txt に LLMO 診断のページが含まれる', async ({ request }) => {
     const res = await request.get(url('/llms.txt'));
     const text = await res.text();
     expect(text).toContain('/llmo-audit/');
-    expect(text).toContain('/services/');
   });
 });

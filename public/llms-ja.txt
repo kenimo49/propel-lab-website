@@ -41,7 +41,8 @@
 - Kindle 39冊（日本語・英語・ポルトガル語・スペイン語、2027年1月1日時点）
 - 商業出版: 『MCP実践セキュリティ』（インプレス（OnDeck Books）、2026年10月）
 - 動画講座: Advanced RAG実践（Coloso、2026年12月から予約販売、動画は2027年3月から）
-- 本の一覧: https://kenimoto.dev/ja/books/
+- 本と講座の一覧（テーマ別の目録・著者・言語）: https://propel-lab.co.jp/books/
+- 1冊ずつの紹介（著者のサイト）: https://kenimoto.dev/ja/books/
 - Amazon 著者ページ: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
 
 ## 詳細情報

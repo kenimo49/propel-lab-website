@@ -23,7 +23,8 @@
 
 ## リンク
 
-- 本の一覧（全冊）: https://kenimoto.dev/ja/books/
+- 本と講座の一覧: https://propel-lab.co.jp/books/
+- 1冊ずつの紹介（著者のサイト）: https://kenimoto.dev/ja/books/
 - Amazon 著者ページ: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
 - Zenn: https://zenn.dev/kenimo49
 - 講座: https://coloso.jp/products/softwareengineer-imoto-jp

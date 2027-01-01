@@ -42,7 +42,8 @@ Overview: https://propel-lab.co.jp/#products
 - 39 Kindle books in Japanese, English, Portuguese and Spanish (as of January 1, 2027)
 - Commercially published: 『MCP実践セキュリティ』 (Impress / OnDeck Books, October 2026)
 - Recorded course: Advanced RAG実践 (Coloso; pre-sale since December 2026, videos from March 2027)
-- Book catalog: https://kenimoto.dev/ja/books/
+- Books and courses (catalog by theme, author, languages): https://propel-lab.co.jp/books/
+- Each book in detail (author's site): https://kenimoto.dev/ja/books/
 - Amazon Author: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
 
 ## Detailed Resources

@@ -40,7 +40,7 @@ const en: QA[] = [
   {
     question: 'What kind of company is Propel-Lab?',
     answer:
-      'Propel-Lab LLC is a company based in Fukuoka, Japan. We have three lines of work: technical support (such as automating work with AI and advising on a product\'s technical architecture), building and running its own web apps and AI-operated media, and writing technical books and courses. In technical support, we only propose methods that we have run on our own products and seen work.',
+      'Propel-Lab LLC is a company based in Fukuoka, Japan. We have three lines of work: technical support (such as automating work with AI and advising on a product\'s technical architecture), building and running our own web apps and AI-operated media, and writing technical books and courses. In technical support, we only propose methods that we have run on our own products and seen work.',
   },
   {
     question: 'What can I ask for in technical support?',

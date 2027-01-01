@@ -4,16 +4,6 @@ export const serviceSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': 'https://propel-lab.co.jp/#service-learningmate',
-    name: 'LearningMate',
-    provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: '教育コンテンツ',
-    description: 'LLM活用の教育コンテンツ企画・制作・販売',
-    inLanguage: 'ja',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
     '@id': 'https://propel-lab.co.jp/#service-kaoriq',
     name: 'KaoriQ',
     provider: { '@id': 'https://propel-lab.co.jp/#org' },
@@ -45,16 +35,6 @@ export const serviceSchemas = [
     description:
       'ウイスキーの銘柄を、蒸留所をつくった人・ブレンダーの決断から読み解くメディア（日本語・英語）。記事の企画、執筆、公開は AI が回している',
     url: 'https://legacydram.com/',
-    inLanguage: 'ja',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': 'https://propel-lab.co.jp/#service-yureru',
-    name: 'Yureru',
-    provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: '音楽・クリエイティブ',
-    description: '感動の構造化と音楽化プロジェクト',
     inLanguage: 'ja',
   },
   {
@@ -103,22 +83,12 @@ export const serviceSchemasEn = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': 'https://propel-lab.co.jp/#service-learningmate',
-    name: 'LearningMate',
-    provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: 'Educational Content & Publishing',
-    description: 'Planning, producing, and selling educational content focused on LLM technologies.',
-    inLanguage: 'en',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
     '@id': 'https://propel-lab.co.jp/#service-kaoriq',
     name: 'KaoriQ',
     provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: 'AI-Driven E-Commerce Automation',
+    serviceType: 'Fragrance selection media',
     description:
-      'Autonomous e-commerce operations powered by LLM agents — content generation, SEO/LLMO, and product curation, fully automated.',
+      'A free media site where a five-question quiz tells you your fragrance type, with articles on choosing and gifting perfume. Article planning, writing, and publishing are run by AI.',
     url: 'https://kaoriq.com/',
     inLanguage: 'en',
   },
@@ -128,9 +98,9 @@ export const serviceSchemasEn = [
     '@id': 'https://propel-lab.co.jp/#service-mypcrig',
     name: 'mypcrig',
     provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: 'AI-Driven Content Media',
+    serviceType: 'PC and GPU selection media',
     description:
-      'Autonomous PC-selection media powered by LLM agents, with a GA4 and Search Console feedback loop and daily auto-publishing.',
+      'A free Japanese media site on choosing PCs and GPUs by use case (AI development, gaming, laptops, Mac). Article planning, writing, publishing, and the next plan based on search and traffic data are run by AI.',
     url: 'https://mypcrig.com/',
     inLanguage: 'en',
   },
@@ -140,20 +110,10 @@ export const serviceSchemasEn = [
     '@id': 'https://propel-lab.co.jp/#service-legacydram',
     name: 'legacydram',
     provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: 'AI-Driven Curation Media',
+    serviceType: 'Whisky media told through people',
     description:
-      'Autonomous whisky curation media powered by LLM agents, distilled through an engineer\'s lens with a people-first editorial policy.',
+      'A free media site (Japanese and English) that reads whisky through the decisions of the people who built distilleries and blended them. Article planning, writing, and publishing are run by AI.',
     url: 'https://legacydram.com/',
-    inLanguage: 'en',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': 'https://propel-lab.co.jp/#service-yureru',
-    name: 'Yureru',
-    provider: { '@id': 'https://propel-lab.co.jp/#org' },
-    serviceType: 'Music & Creative',
-    description: 'A music project that captures fleeting emotional moments through music, words, and visuals.',
     inLanguage: 'en',
   },
   {
@@ -197,7 +157,7 @@ export const serviceSchemasEn = [
   },
 ];
 
-/** LLMO診断・実装伴走 (LLM最適化コンサルティング、3 Tier)。事業#1の実体として home/products/services/llmo-audit が参照する。代表オファーは Tier 1 診断レポート(¥98,000・offers.url=/llmo-audit/)。 */
+/** LLMO診断・実装伴走 (LLM最適化コンサルティング、3 Tier)。技術サポートの LLMO の受け方の1つ。トップと /llmo-audit/ が参照する。代表オファーは Tier 1 診断レポート(¥98,000・offers.url=/llmo-audit/)。 */
 export const llmoAuditServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -207,7 +167,7 @@ export const llmoAuditServiceSchema = {
   provider: { '@id': 'https://propel-lab.co.jp/#org' },
   description:
     '無料OSSのllmo-checkerから、AI検索（Perplexity/Claude/Gemini/ChatGPT）での引用実測とP0/P1/P2優先度付き改善ロードマップを2週間で納品するLLMO診断レポート（¥98,000）、月次の実装伴走までを範囲固定・商談なしで提供するLLM最適化コンサルティング。',
-  url: 'https://propel-lab.co.jp/services/',
+  url: 'https://propel-lab.co.jp/llmo-audit/',
   areaServed: 'JP',
   inLanguage: 'ja',
   offers: {
@@ -230,7 +190,7 @@ export const llmoAuditServiceSchemaEn = {
   provider: { '@id': 'https://propel-lab.co.jp/#org' },
   description:
     'An LLM optimization consulting line: from the free open-source llmo-checker to a fixed-scope LLMO audit report (¥98,000, measured AI-citation rates across Perplexity/Claude/Gemini/ChatGPT with a prioritized P0/P1/P2 roadmap delivered in two weeks) and monthly implementation support — fixed scope, no sales meetings.',
-  url: 'https://propel-lab.co.jp/services/',
+  url: 'https://propel-lab.co.jp/llmo-audit/',
   areaServed: 'JP',
   inLanguage: 'en',
   offers: {
@@ -243,36 +203,6 @@ export const llmoAuditServiceSchemaEn = {
   },
 };
 
-export const musicGroupSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'MusicGroup',
-  name: 'Yureru',
-  alternateName: 'ゆれる',
-  description:
-    '「心が揺れる」感情の瞬間を音楽・言葉・映像でやさしくすくい上げるプロジェクト。バーチャルシンガーYumei、Silk Reignが所属。',
-  genre: ['J-Pop', 'バラード', 'エモ', 'アンビエント'],
-  foundingDate: '2024',
-  member: [
-    {
-      '@type': 'Person',
-      name: 'Yumei',
-      alternateName: 'ユメイ',
-      description: 'メインボーカル。繊細な感情を歌に込めるバーチャルシンガー。',
-    },
-    {
-      '@type': 'Person',
-      name: 'Silk Reign',
-      alternateName: 'シルクレイン',
-      description: '洋楽バラードを中心に深い感情を表現するアーティスト。',
-    },
-  ],
-  sameAs: [
-    'https://youtube.com/@Yureru-s4n',
-    'https://note.com/yureru_propel',
-    'https://www.instagram.com/yureru_s4n/',
-  ],
-  parentOrganization: { '@id': 'https://propel-lab.co.jp/#org' },
-};
 
 export const bookSchemas = [
   {

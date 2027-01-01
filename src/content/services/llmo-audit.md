@@ -27,4 +27,4 @@ LLMO, JSON-LD, llms.txt, AI引用実測, harness-ops
 
 ## 詳細
 
-https://propel-lab.co.jp/services/
+https://propel-lab.co.jp/llmo-audit/

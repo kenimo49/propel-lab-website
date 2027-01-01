@@ -11,15 +11,11 @@ test.describe('URL.md パターン', () => {
     expect(text).toContain('Propel-Lab');
   });
 
-  test('/products.md がMarkdownで返る', async ({ request }) => {
-    const res = await request.get(url('/products.md'));
-    expect(res.status()).toBe(200);
-    const contentType = res.headers()['content-type'];
-    expect(contentType).toContain('text/markdown');
+  test('/company.md に3本の事業があり、外した事業がない', async ({ request }) => {
+    const res = await request.get(url('/company.md'));
     const text = await res.text();
-    // 6/30 の整理で /products/ は自社プロジェクトのみ (LearningMate は /services.md へ)
-    expect(text).toContain('Yureru');
-    expect(text).not.toContain('LearningMate');
+    for (const w of ['技術サポート', '自社プロダクト', '技術書・講座']) expect(text).toContain(w);
+    for (const w of ['Yureru', 'LearningMate', 'AutoCrew', 'AI-Loop', '次世代']) expect(text).not.toContain(w);
   });
 
   test('/faq.md がMarkdownで返る', async ({ request }) => {

@@ -10,5 +10,5 @@ export const company = {
   capital: '50万円',
   email: 'info@propel-lab.co.jp',
   url: 'https://propel-lab.co.jp/',
-  mission: '仕組みとエンジニアリングの力で、次世代の経営モデルを構築する',
+  mission: 'AI で、仕事の仕組みをつくる',
 };

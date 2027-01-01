@@ -2,6 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { services } from '../data/services';
+import { PRODUCT_LP_IDS } from '../data/product-metrics';
+
+// 自社プロダクトの LP はトップの 02 と同じ並びで出す
+const products = PRODUCT_LP_IDS.map((id) => services.find((s) => s.id === id)).filter((s) => s !== undefined);
+const links = [
+  { href: '/#support', label: '技術サポート' },
+  { href: '/#products', label: '自社プロダクト' },
+  { href: '/#books', label: '技術書・講座' },
+  { href: '/company/', label: '会社概要' },
+  { href: '/#contact', label: 'お問い合わせ' },
+];
 ---
 
 <Layout
@@ -11,91 +23,31 @@ import Footer from '../components/Footer.astro';
   noCanonical
 >
   <Header />
-  <main class="pt-24 pb-20 min-h-[60vh]">
-    <div class="mx-auto max-w-3xl px-4 text-center">
-      <p class="text-7xl md:text-8xl font-bold text-accent mb-6 tracking-tight">404</p>
-      <h1 class="text-3xl md:text-4xl font-bold text-charcoal mb-4">ページが見つかりません</h1>
-      <p class="text-mid text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto">
-        お探しのページは存在しないか、URL が変更された可能性があります。<br class="hidden md:block" />
-        以下のリンクから目的の情報をお探しください。
+  <main class="bg-paper pt-32 pb-24 min-h-[60vh]">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="font-mono text-sm tracking-[0.08em] text-brick">404</p>
+      <h1 style="font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif" class="mt-4 text-3xl md:text-4xl font-bold text-ink">ページが見つかりません</h1>
+      <p class="mt-6 text-[15px] leading-[2] text-ink">
+        お探しのページは、終了したか URL が変わった可能性があります。下のリンクからお探しください。
       </p>
 
-      <nav class="flex flex-wrap gap-3 justify-center text-sm">
-        <a
-          href="/"
-          class="px-5 py-2.5 rounded-lg bg-navy text-white font-medium hover:bg-navy/90 transition-colors"
-        >
-          トップへ戻る
-        </a>
-        <a
-          href="/services/"
-          class="px-5 py-2.5 rounded-lg border border-gray-200 text-charcoal font-medium hover:border-accent hover:text-accent transition-colors"
-        >
-          サービス・教材
-        </a>
-        <a
-          href="/products/"
-          class="px-5 py-2.5 rounded-lg border border-gray-200 text-charcoal font-medium hover:border-accent hover:text-accent transition-colors"
-        >
-          自社プロジェクト
-        </a>
-        <a
-          href="/company/"
-          class="px-5 py-2.5 rounded-lg border border-gray-200 text-charcoal font-medium hover:border-accent hover:text-accent transition-colors"
-        >
-          会社情報
-        </a>
-        <a
-          href="/#contact"
-          class="px-5 py-2.5 rounded-lg border border-gray-200 text-charcoal font-medium hover:border-accent hover:text-accent transition-colors"
-        >
-          お問い合わせ
-        </a>
+      <nav class="mt-10 flex flex-wrap gap-3 text-sm">
+        <a href="/" class="bg-ink px-5 py-2.5 text-paper transition-colors hover:bg-ink-soft">トップへ戻る</a>
+        {links.map((l) => (
+          <a href={l.href} class="border border-line px-5 py-2.5 text-ink transition-colors hover:border-muted">{l.label}</a>
+        ))}
       </nav>
 
-      <div class="mt-16 pt-12 border-t border-gray-100 text-left max-w-xl mx-auto">
-        <h2 class="text-sm font-semibold text-mid mb-4 uppercase tracking-wide">主な事業</h2>
-        <ul class="space-y-3 text-sm">
-          <li>
-            <a href="/learningmate/" class="text-charcoal hover:text-accent transition-colors">
-              LearningMate <span class="text-mid">— 教育コンテンツ</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://kaoriq.com/" target="_blank" rel="noopener noreferrer" class="text-charcoal hover:text-accent transition-colors">
-              KaoriQ <span class="text-mid">— AI駆動EC自動運用 ↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://mypcrig.com/" target="_blank" rel="noopener noreferrer" class="text-charcoal hover:text-accent transition-colors">
-              mypcrig <span class="text-mid">— AI駆動コンテンツメディア ↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://legacydram.com/" target="_blank" rel="noopener noreferrer" class="text-charcoal hover:text-accent transition-colors">
-              legacydram <span class="text-mid">— AI駆動キュレーションメディア ↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="/yureru/" class="text-charcoal hover:text-accent transition-colors">
-              Yureru <span class="text-mid">— 音楽・クリエイティブ</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://kusamitori.com/" target="_blank" rel="noopener noreferrer" class="text-charcoal hover:text-accent transition-colors">
-              kusamitori <span class="text-mid">— 文章チェック Web アプリ ↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://kujitenbin.com/" target="_blank" rel="noopener noreferrer" class="text-charcoal hover:text-accent transition-colors">
-              くじ天秤 <span class="text-mid">— 宝くじの期待値比較 Web アプリ ↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://kotoishi.com/" target="_blank" rel="noopener noreferrer" class="text-charcoal hover:text-accent transition-colors">
-              コトイシ <span class="text-mid">— エンジニアの法則・名言辞典 ↗</span>
-            </a>
-          </li>
+      <div class="mt-16 border-t border-line pt-10">
+        <h2 class="text-sm text-muted">自社プロダクト</h2>
+        <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+          {products.map((p) => (
+            <li>
+              <a href={`/products/${p.id}/`} class="text-ink hover:text-jade-text transition-colors">
+                {p.name} <span class="text-muted">— {p.category}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>

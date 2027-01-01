@@ -3,14 +3,37 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { serviceSchemasEn, llmoAuditServiceSchemaEn } from '../lib/schemas';
-import { faqSchemaEn } from '../lib/faq-schema';
+import { faqSchemaEn, faqItemsEn } from '../lib/faq-schema';
+import { company } from '../data/company';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const serif = "font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif";
+
+// Same three lines of work as the Japanese top page (docs/brand.md, section 1)
+const support = [
+  { title: 'Automating work with AI', body: 'We turn work that is done by hand into something that runs on its own with AI and scripts.' },
+  { title: 'Content promotion strategy', body: 'We decide what to publish where, across articles, books, and social media, based on measured data.' },
+  { title: 'LLMO (optimization for AI search)', body: 'We organize your site and publish files for AI so that ChatGPT, Perplexity, and other AI search show accurate information about your company and products.' },
+  { title: 'Product architecture advice', body: 'We listen to your product plan and advise on a technical architecture that fits, whether it is an internal business system or a service for the general public.' },
+];
+
+// Product pages (with monthly numbers) are in Japanese. Order follows the Japanese top page.
+const apps = ['kotoishi', 'kusamitori', 'kujitenbin'];
+const media = ['mypcrig', 'kaoriq', 'legacydram'];
+const byId = (id: string) => {
+  const s = serviceSchemasEn.find((x) => x['@id'].endsWith(`#service-${id}`));
+  if (!s) throw new Error(`serviceSchemasEn has no ${id}`);
+  return { id, name: s.name as string, description: s.description as string, url: s.url as string };
+};
+const productGroups = [
+  { heading: 'Web apps', items: apps.map(byId) },
+  { heading: 'Media run with AI', items: media.map(byId) },
+];
 ---
 
 <Layout
-  title="LLMO & AI Engineering Company in Japan — Propel-Lab LLC"
-  description="Propel-Lab is a Fukuoka-based LLMO (LLM Optimization) and AI engineering company in Japan. We help businesses get cited by ChatGPT, Claude, and AI search through LLMO frameworks, harness engineering, and autonomous AI operations."
+  title="Propel-Lab LLC — We build the systems that keep work running, with AI"
+  description="Propel-Lab LLC is a company in Fukuoka, Japan. We provide technical support (AI automation of business work, content promotion strategy, LLMO, and product architecture advice), build and run our own web apps and media, and write technical books and courses."
   lang="en"
   hasEnglishVersion
 >
@@ -20,353 +43,112 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     faqSchemaEn,
   ])} />
   <Header lang="en" />
-  <main>
-    <!-- Hero -->
-    <section class="relative min-h-screen flex items-center justify-center bg-navy text-white overflow-hidden">
-      <div class="absolute inset-0">
-        <img src={`${base}images/hero-blueprint.jpg`} alt="" class="w-full h-full object-cover" />
-      </div>
-      <div class="absolute inset-0 bg-navy/80"></div>
-      <div class="relative z-10 mx-auto max-w-4xl px-4 text-center py-32">
-        <p class="text-sm md:text-base text-accent uppercase tracking-[0.2em] mb-4 font-mono">Propel-Lab LLC · Fukuoka, Japan</p>
-        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-          Engineering the Next Generation<br class="hidden md:block" /> of Business Models with AI
-        </h1>
-        <p class="text-lg md:text-2xl text-gray-300 mb-8 leading-relaxed">
-          An AI/LLM technology studio building eight business lines — LLMO consulting, education, marketing automation, agent consulting, AI-driven media and e-commerce, and creative.
+  <main class="bg-paper text-ink">
+    <section class="pt-32 pb-16 lg:pt-40">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="font-mono text-xs tracking-[0.08em] text-muted">Propel-Lab LLC · Fukuoka, Japan</p>
+        <h1 style={serif} class="mt-6 text-[clamp(30px,5vw,52px)] leading-[1.35] font-bold">We build the systems that keep work running, with AI.</h1>
+        <p class="mt-6 max-w-[640px] text-[16px] leading-[1.9]">
+          We have three lines of work: technical support, our own products, and technical books and courses.
+          The systems we offer in technical support are the ones we first run on our own products.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="#services"
-            class="inline-block px-8 py-3 bg-accent hover:bg-accent-dark text-white font-semibold rounded-lg transition-colors"
-          >
-            Our Services
-          </a>
-          <a
-            href="#contact"
-            class="inline-block px-8 py-3 border border-white/30 hover:bg-white/10 text-white font-semibold rounded-lg transition-colors"
-          >
-            Contact Us
-          </a>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#contact" class="bg-ink px-6 py-3 text-sm text-paper transition-colors hover:bg-ink-soft">Contact us</a>
+          <a href={base} class="border border-line px-6 py-3 text-sm transition-colors hover:border-muted">日本語</a>
         </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="py-20 bg-white">
-      <div class="mx-auto max-w-4xl px-4">
-        <h2 class="text-3xl font-bold text-center mb-12 text-navy">About Propel-Lab</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          <div>
-            <p class="text-gray-600 leading-relaxed mb-4">
-              <strong>Propel-Lab LLC</strong> is an AI/LLM technology company founded in 2025, headquartered in Fukuoka, Japan.
-              We leverage AI and Large Language Models to engineer next-generation business models.
-            </p>
-            <h3 class="text-xl font-bold text-navy mb-2 mt-4">Vision</h3>
-            <p class="text-gray-600 leading-relaxed text-lg italic">
-              Reinvent how companies operate through AI-native systems.
-            </p>
-          </div>
-          <div class="bg-gray-50 rounded-xl p-6">
-            <h3 class="font-semibold text-navy mb-4">Company Info</h3>
-            <dl class="text-sm space-y-2 text-gray-600">
-              <div class="flex"><dt class="w-28 font-medium text-gray-700">Company</dt><dd>Propel-Lab LLC</dd></div>
-              <div class="flex"><dt class="w-28 font-medium text-gray-700">Location</dt><dd>Fukuoka, Japan</dd></div>
-              <div class="flex"><dt class="w-28 font-medium text-gray-700">Founded</dt><dd>April 2025</dd></div>
-              <div class="flex"><dt class="w-28 font-medium text-gray-700">Founder</dt><dd>Ken Imoto</dd></div>
-              <div class="flex"><dt class="w-28 font-medium text-gray-700">Focus</dt><dd>AI / LLM / Agent Engineering</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LLMO -->
-    <section id="llmo" class="py-20 bg-white border-t border-gray-100">
-      <div class="mx-auto max-w-4xl px-4">
-        <h2 class="text-3xl font-bold text-center mb-4 text-navy">LLMO — LLM Optimization</h2>
-        <p class="text-center text-gray-500 mb-12 max-w-2xl mx-auto">
-          As ChatGPT, Claude, Gemini, and Perplexity replace the search box, being found means being cited by language models — not just ranked by Google.
+    <section id="services" class="border-t border-line py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="font-mono text-xs text-brick">01</p>
+        <h2 style={serif} class="mt-2 text-2xl font-bold">Technical support</h2>
+        <p class="mt-4 max-w-[640px] text-sm leading-[1.9]">We do not stop at advice. We also handle development.</p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {support.map((s) => (
+            <li class="bg-surface border border-line px-5 py-5">
+              <h3 class="text-[15px] font-bold">{s.title}</h3>
+              <p class="mt-2 text-sm leading-[1.9]">{s.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-sm leading-[1.9]">
+          For LLMO, we also offer a fixed-scope audit report (in Japanese): <a href={`${base}llmo-audit/`} class="text-jade-text underline-offset-4 hover:underline">LLMO audit</a>.
         </p>
-        <div class="grid md:grid-cols-2 gap-8 items-start">
-          <div>
-            <p class="text-gray-600 leading-relaxed mb-4">
-              Propel-Lab is an LLMO company in Japan. We help businesses become discoverable and quotable by AI search through three concrete layers:
-              structured data (JSON-LD), an <code class="text-sm bg-gray-100 px-1.5 py-0.5 rounded">llms.txt</code> manifest, and clean Markdown delivery of the same content humans read.
-            </p>
-            <p class="text-gray-600 leading-relaxed">
-              This site is our reference implementation. Every page ships machine-readable Markdown at
-              <a href="/company.md" class="text-accent hover:underline">/company.md</a> and
-              <a href="/products.md" class="text-accent hover:underline">/products.md</a>,
-              a full <a href="/llms.txt" class="text-accent hover:underline">/llms.txt</a>, and an
-              <a href="/ai/" class="text-accent hover:underline">/ai/</a> directory built for language models to read directly.
-            </p>
-          </div>
-          <div class="bg-gray-50 rounded-xl p-6">
-            <h3 class="font-semibold text-navy mb-4">What LLMO covers</h3>
-            <ul class="space-y-3 text-sm text-gray-600">
-              <li class="flex items-start gap-2"><span class="text-accent mt-0.5">▸</span> Structured data and entity modeling so models understand who you are</li>
-              <li class="flex items-start gap-2"><span class="text-accent mt-0.5">▸</span> llms.txt and Markdown endpoints for direct machine consumption</li>
-              <li class="flex items-start gap-2"><span class="text-accent mt-0.5">▸</span> Content written to be quoted, not just to rank</li>
-              <li class="flex items-start gap-2"><span class="text-accent mt-0.5">▸</span> Measuring citations and referrals from AI search engines</li>
-            </ul>
-            <p class="text-xs text-gray-500 mt-5">
-              See the <a href="https://kenimoto.dev/books/llmo-ai-search-optimization/" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">LLMO book</a> for the full method.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Services -->
-    <section id="services" class="py-20 bg-gray-50">
-      <div class="mx-auto max-w-5xl px-4">
-        <h2 class="text-3xl font-bold text-center mb-12 text-navy">Services</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          <!-- LLMO Audit -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div class="text-3xl mb-4">🔍</div>
-            <h3 class="text-xl font-bold text-navy mb-3">LLMO Audit &amp; Implementation Support</h3>
-            <p class="text-sm text-accent font-medium mb-2">LLM Optimization Consulting</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              We measure how often your site is cited across Perplexity, Claude, Gemini, and ChatGPT,
-              then deliver a prioritized P0/P1/P2 roadmap — fixed scope, upfront pricing, no sales meetings.
-              From the free open-source <a href="https://github.com/open-llmo/llmo-checker" class="text-accent hover:underline">llmo-checker</a>
-              to audit reports and monthly implementation support. See <a href="/services/" class="text-accent hover:underline">Work With Us</a>.
-            </p>
-          </div>
-
-          <!-- LearningMate -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div class="text-3xl mb-4">📚</div>
-            <h3 class="text-xl font-bold text-navy mb-3">LearningMate</h3>
-            <p class="text-sm text-accent font-medium mb-2">Educational Content & Publishing</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Planning, producing, and selling educational content focused on LLM technologies.
-              Published books on Claude Code, Context Engineering, and LLMO in both Japanese and English via Kindle and Zenn.
-            </p>
-          </div>
-
-          <!-- KaoriQ -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div class="text-3xl mb-4">🌸</div>
-            <h3 class="text-xl font-bold text-navy mb-3">KaoriQ</h3>
-            <p class="text-sm text-accent font-medium mb-2">AI-Driven E-Commerce Automation</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Autonomous e-commerce operations powered by LLM agents — automated content generation,
-              SEO/LLMO optimization, and product curation.
-              Currently running <a href="https://kaoriq.com/" class="text-accent hover:underline">kaoriq.com</a>,
-              a data-driven fragrance platform with personality-based recommendations and daily bilingual content publishing.
-            </p>
-          </div>
-
-          <!-- mypcrig -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div class="text-3xl mb-4">🖥️</div>
-            <h3 class="text-xl font-bold text-navy mb-3">mypcrig</h3>
-            <p class="text-sm text-accent font-medium mb-2">AI-Driven Content Media</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Autonomous PC-selection media powered by LLM agents — use-case guides, real benchmark data,
-              and search-intent-driven article generation, fully automated.
-              Currently running <a href="https://mypcrig.com/" class="text-accent hover:underline">mypcrig.com</a>,
-              with GA4 + Search Console feedback loop and daily auto-publishing for AI developers, gamers, and creators.
-            </p>
-          </div>
-
-          <!-- legacydram -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div class="text-3xl mb-4">🥃</div>
-            <h3 class="text-xl font-bold text-navy mb-3">legacydram</h3>
-            <p class="text-sm text-accent font-medium mb-2">AI-Driven Curation Media</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Autonomous whisky curation media powered by LLM agents — distilled through an engineer's lens,
-              every bottle read as somebody's commit history.
-              Currently running <a href="https://legacydram.com/" class="text-accent hover:underline">legacydram.com</a>,
-              with bilingual EN/JA daily publishing and a people-first editorial policy (no listicles, no sponsored posts).
-            </p>
-          </div>
-
-          <!-- Yureru -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div class="text-3xl mb-4">🎵</div>
-            <h3 class="text-xl font-bold text-navy mb-3">Yureru</h3>
-            <p class="text-sm text-accent font-medium mb-2">Music & Creative</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              A music project that captures fleeting emotional moments through music, words, and visuals.
-              Featuring virtual singers Yumei and Silk Reign — 409+ tracks published, 3,815+ YouTube subscribers.
-            </p>
-          </div>
-
-          <!-- kusamitori -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <h3 class="text-xl font-bold text-navy mb-3">kusamitori</h3>
-            <p class="text-sm text-accent font-medium mb-2">Japanese Writing Checker Web App</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Paste Japanese text such as an email or a report (up to 8,000 characters) and it finds the parts likely to read as AI-written,
-              showing for each one why it reads that way, the evidence with a strength label, and how to fix it — whether to fix it is up to you.
-              It does not judge whether AI wrote the text, and the pasted text never leaves your browser.
-              Free at <a href="https://kusamitori.com/" class="text-accent hover:underline">kusamitori.com</a> (launched December 20, 2026).
-            </p>
-          </div>
-
-          <!-- Kujitenbin -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <h3 class="text-xl font-bold text-navy mb-3">Kujitenbin (くじ天秤)</h3>
-            <p class="text-sm text-accent font-medium mb-2">Lottery Expected-Value Comparison Web App</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Compare, don't chase a win: it states plainly that it does not raise your odds, and compares the expected value
-              and probabilities of Japan's five Jumbo lotteries and their Mini editions over 2022–2026 to help you decide which draw to buy.
-              Prize tables come from public government data.
-              Free at <a href="https://kujitenbin.com/" class="text-accent hover:underline">kujitenbin.com</a> (launched December 21, 2026).
-            </p>
-          </div>
-
-          <!-- Kotoishi -->
-          <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <h3 class="text-xl font-bold text-navy mb-3">Kotoishi (コトイシ)</h3>
-            <p class="text-sm text-accent font-medium mb-2">Dictionary of Engineering Laws and Quotes</p>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              The laws, principles, and quotes engineers run into at work, each traced back to its original source and published only once verified.
-              Every entry notes when it was checked and where the source can be found, and for sayings the credited person never said, it names who actually did.
-              Available in Japanese, English, Portuguese, and Spanish, starting with nine entries in Japanese.
-              Free at <a href="https://kotoishi.com/" class="text-accent hover:underline">kotoishi.com</a> (launched January 1, 2027).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Founder -->
-    <section id="founder" class="py-20 bg-white">
-      <div class="mx-auto max-w-4xl px-4">
-        <h2 class="text-3xl font-bold text-center mb-12 text-navy">Founder</h2>
-        <div class="flex flex-col md:flex-row gap-8 items-start">
-          <div class="flex-1">
-            <h3 class="text-2xl font-bold text-navy mb-2">Ken Imoto</h3>
-            <p class="text-accent font-medium mb-4">AI Systems Engineer</p>
-            <p class="text-gray-600 leading-relaxed mb-4">
-              Propel-Lab was founded by Ken Imoto, an engineer exploring how AI, automation,
-              and agent-based systems can redesign modern business operations.
-            </p>
-            <p class="text-gray-600 leading-relaxed mb-4">
-              His work focuses on building AI-native organizations powered by
-              LLMs, automation, and distributed agents.
-              With 8+ years of experience spanning Android/Web development, edge computing,
-              and robotics, he now leads research in AI agent design, context engineering,
-              and LLM Optimization (LLMO).
-            </p>
-            <ul class="space-y-2 text-sm text-gray-600">
-              <li class="flex items-start gap-2">
-                <span class="text-accent mt-0.5">▸</span>
-                Former robotics engineer: Pepper × SLAM (Aldebaran co-development / SoftBank live deployment)
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-accent mt-0.5">▸</span>
-                Managed 5 parallel projects with AWS/Azure/Firebase simultaneously
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-accent mt-0.5">▸</span>
-                Achieved 300% productivity boost in TypeScript dev via LLM × Context Engineering
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-accent mt-0.5">▸</span>
-                Author of books on Claude Code and LLMO, in Japanese and English (<a href="https://kenimoto.dev/books/" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">all books</a>)
-              </li>
+    <section id="products" class="border-t border-line py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="font-mono text-xs text-brick">02</p>
+        <h2 style={serif} class="mt-2 text-2xl font-bold">Our own products</h2>
+        <p class="mt-4 max-w-[640px] text-sm leading-[1.9]">
+          Each product page (in Japanese) shows monthly visits, search impressions, visits from AI search, and revenue and profit, including months at zero.
+        </p>
+        {productGroups.map((g) => (
+          <div class="mt-8">
+            <h3 class="text-sm text-muted">{g.heading}</h3>
+            <ul class="mt-3 grid gap-4 sm:grid-cols-3">
+              {g.items.map((p) => (
+                <li class="bg-paper border border-line px-5 py-5" data-en-product={p.id}>
+                  <p class="text-[15px] font-bold">{p.name}</p>
+                  <p class="mt-2 text-sm leading-[1.8]">{p.description}</p>
+                  <p class="mt-3 flex flex-wrap gap-x-4 text-sm">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" class="text-jade-text underline-offset-4 hover:underline">Open the site</a>
+                    <a href={`${base}products/${p.id}/`} class="text-jade-text underline-offset-4 hover:underline">Numbers (Japanese)</a>
+                  </p>
+                </li>
+              ))}
             </ul>
           </div>
-          <div class="md:w-64 w-full">
-            <div class="bg-gray-50 rounded-xl p-6">
-              <h4 class="font-semibold text-navy mb-3 text-sm">Connect</h4>
-              <ul class="space-y-2 text-sm">
-                <li><a href="https://linkedin.com/in/kenimo49" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://x.com/kenimo49" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
-                <li><a href="https://qiita.com/kenimo49" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Qiita</a></li>
-                <li><a href="https://zenn.dev/kenimo49" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Zenn</a></li>
-                <li><a href="https://kenimoto.dev/books/" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Books</a></li>
-                <li><a href="https://dev.to/kenimo49" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">DEV.to</a></li>
-                <li><a href="https://youtube.com/@Yureru-s4n" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
 
-    <!-- Publications -->
-    <section id="publications" class="py-20 bg-gray-50">
-      <div class="mx-auto max-w-4xl px-4">
-        <h2 class="text-3xl font-bold text-center mb-12 text-navy">Publications</h2>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white rounded-xl p-6 shadow-sm">
-            <h3 class="font-bold text-navy mb-1">Practical Claude Code</h3>
-            <p class="text-xs text-gray-500 mb-2">Context Engineering for Modern Development</p>
-            <p class="text-sm text-gray-600 mb-3">How Claude Code's design philosophy and CLAUDE.md patterns achieved a 300% productivity boost in TypeScript development.</p>
-            <div class="flex gap-3 text-xs">
-              <a href="https://kenimoto.dev/books/claude-code-mastery/" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Book page</a>
-              <a href="https://zenn.dev/kenimo49/books/claude-code-mastery" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Zenn</a>
-            </div>
-          </div>
-          <div class="bg-white rounded-xl p-6 shadow-sm">
-            <h3 class="font-bold text-navy mb-1">LLMO — Three Paths for AI to Discover Your Content</h3>
-            <p class="text-xs text-gray-500 mb-2">LLM Optimization Guide</p>
-            <p class="text-sm text-gray-600 mb-3">A practical guide to LLMO: structured data, llms.txt, and Markdown delivery — making your content discoverable by ChatGPT, Claude, and Gemini.</p>
-            <div class="flex gap-3 text-xs">
-              <a href="https://kenimoto.dev/books/llmo-ai-search-optimization/" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Book page</a>
-              <a href="https://zenn.dev/kenimo49/books/llmo-ai-search-optimization" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Zenn</a>
-            </div>
-          </div>
-          <div class="bg-white rounded-xl p-6 shadow-sm">
-            <h3 class="font-bold text-navy mb-1">MCP Security in Practice</h3>
-            <p class="text-xs text-gray-500 mb-2">Complete Guide for Production Deployment</p>
-            <p class="text-sm text-gray-600 mb-3">Security best practices for deploying Model Context Protocol in production environments.</p>
-            <div class="flex gap-3 text-xs">
-              <a href="https://zenn.dev/kenimo49/books/mcp-security-practice" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Zenn (Free)</a>
-            </div>
-          </div>
-          <div class="bg-white rounded-xl p-6 shadow-sm">
-            <h3 class="font-bold text-navy mb-1">Claude Code QuickStart</h3>
-            <p class="text-xs text-gray-500 mb-2">Get Started Fast</p>
-            <p class="text-sm text-gray-600 mb-3">A free quick-start guide to Claude Code for developers looking to integrate AI into their workflow.</p>
-            <div class="flex gap-3 text-xs">
-              <a href="https://zenn.dev/kenimo49/books/claude-code-quickstart" class="text-accent hover:underline" target="_blank" rel="noopener noreferrer">Zenn (Free)</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="py-20 bg-navy text-white">
-      <div class="mx-auto max-w-4xl px-4 text-center">
-        <h2 class="text-3xl font-bold mb-8">Contact</h2>
-        <p class="text-gray-300 mb-8 leading-relaxed">
-          Interested in our services? Have questions about AI agent design, LLMO, or our publications?<br />
-          We'd love to hear from you.
+    <section id="books" class="border-t border-line py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <p class="font-mono text-xs text-brick">03</p>
+        <h2 style={serif} class="mt-2 text-2xl font-bold">Technical books and courses</h2>
+        <p class="mt-4 max-w-[640px] text-sm leading-[1.9]">
+          We turn what we have tried and measured into books and courses, published on Kindle in four languages, including English.
         </p>
-        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-          <a
-            href="mailto:info@propel-lab.co.jp"
-            class="inline-flex items-center gap-2 px-8 py-3 bg-accent hover:bg-accent-dark text-white font-semibold rounded-lg transition-colors"
-          >
-            ✉️ info@propel-lab.co.jp
-          </a>
-          <a
-            href="https://linkedin.com/in/kenimo49"
-            class="inline-flex items-center gap-2 px-8 py-3 border border-white/30 hover:bg-white/10 text-white font-semibold rounded-lg transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            💼 LinkedIn DM
-          </a>
-          <a
-            href="https://x.com/kenimo49"
-            class="inline-flex items-center gap-2 px-8 py-3 border border-white/30 hover:bg-white/10 text-white font-semibold rounded-lg transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            𝕏 X DM
-          </a>
-        </div>
+        <p class="mt-4 text-sm">
+          <a href="https://kenimoto.dev/books/" target="_blank" rel="noopener noreferrer" class="text-jade-text underline-offset-4 hover:underline">All books →</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="border-t border-line bg-surface py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 style={serif} class="text-2xl font-bold">FAQ</h2>
+        <dl class="mt-8 divide-y divide-line border-y border-line">
+          {faqItemsEn.map((q) => (
+            <div class="py-5">
+              <dt class="text-[15px] font-bold">{q.question}</dt>
+              <dd class="mt-2 text-sm leading-[1.9]">{q.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="about" class="border-t border-line py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 style={serif} class="text-2xl font-bold">About</h2>
+        <dl class="mt-8 grid grid-cols-[8rem_1fr] gap-y-3 text-sm">
+          <dt class="text-muted">Company</dt><dd>{company.nameEn}</dd>
+          <dt class="text-muted">Address</dt><dd>Tenjin First Bldg. 7F, 4-6-28 Tenjin, Chuo-ku, Fukuoka, Japan</dd>
+          <dt class="text-muted">Founder</dt><dd>Ken Imoto (<a href="https://www.linkedin.com/in/kenimo49" target="_blank" rel="noopener noreferrer" class="text-jade-text underline-offset-4 hover:underline">LinkedIn</a>)</dd>
+          <dt class="text-muted">Founded</dt><dd>April 24, 2025</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="border-t border-line py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 style={serif} class="text-2xl font-bold">Contact</h2>
+        <p class="mt-4 text-sm leading-[1.9]">Send what you would like to discuss by email. We will reply with how we can proceed.</p>
+        <p class="mt-4 font-mono text-[15px] select-all">{company.email}</p>
       </div>
     </section>
   </main>

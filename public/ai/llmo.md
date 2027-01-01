@@ -29,25 +29,28 @@ A standardized file (similar to robots.txt) that provides LLMs with a structured
 ### 3. Markdown Content Delivery (/ai/ directory)
 Serve clean, well-structured Markdown files specifically for AI consumption. LLMs parse Markdown more efficiently than HTML.
 
-- `/ai/about.md` — Company overview
+- `/ai/about.md` — Company overview (English)
 - `/ai/founder.md` — Founder background
-- `/ai/services.md` — Service details
-- `/ai/products.md` — Product information
-- `/ai/projects.md` — Project information
+- `/ai/products.md` — The three business lines
+- `/ai/services.md` — Technical support
+- `/ai/projects.md` — Own products
+- `/ai/books.md` — Books and courses
 - `/ai/llmo.md` — This document
 
 ## Propel-Lab's LLMO Implementation
 
-Propel-Lab practices what it teaches. This website implements all three LLMO paths:
+This website uses all three paths:
 
-1. **JSON-LD schemas scoped per page** — common entities on every page (Organization, WebSite, Person), and page-relevant entities only where they belong: Service ×8 + FAQPage on the home page, Book schemas on `/learningmate/`, MusicGroup on `/yureru/`, ItemList on `/products/`. The home page also exposes BookSeries metadata via `/llms-full.txt`.
-2. **llms.txt** with English / Japanese / full variants, plus links to detailed Markdown resources.
-3. **/ai/ directory** with Markdown files covering company, services, products, projects, founder, LLMO framework, and an English `about.md` overview.
+1. **JSON-LD scoped per page** — common entities on every page (Organization, WebSite, Person); Service and FAQPage on the home page; a WebPage tied to each product's Service on the product pages (`/products/<id>/`).
+2. **llms.txt** with English / Japanese / full variants, plus links to the /ai/ Markdown files.
+3. **/ai/ directory** with Markdown files for the company, business lines, technical support, own products, books, founder, and this document.
+
+Propel-Lab offers LLMO as part of its technical support. A fixed-scope LLMO Audit Report is described at https://propel-lab.co.jp/llmo-audit/.
 
 ## Learn More
 
-- Book: "LLMO — Three Paths for AI to Discover Your Content" (Kindle / Zenn)
-  - Kindle: https://www.amazon.co.jp/stores/author/B0GQNPRCGF
+- Book: "LLMO実践ガイド" (Kindle)
+  - Kindle: https://www.amazon.co.jp/dp/B0GQ4XPBMJ
   - Zenn: https://zenn.dev/kenimo49/books/llmo-ai-search-optimization
 - Company: https://propel-lab.co.jp/
 - English Page: https://propel-lab.co.jp/en/

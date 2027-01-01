@@ -1,6 +1,6 @@
 ---
 title: mypcrig
-category: AI駆動コンテンツメディア
+category: PC・GPU 選びのメディア
 order: 6
 kind: project
 ---

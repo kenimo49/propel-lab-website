@@ -14,10 +14,8 @@ test.describe('/ai/ ディレクトリ', () => {
     const res = await request.get(url('/ai/products.md'));
     expect(res.status()).toBe(200);
     const text = await res.text();
-    expect(text).toContain('LearningMate');
-    expect(text).toContain('AI-Loop');
-    expect(text).toContain('AutoCrew');
-    expect(text).toContain('Yureru');
+    for (const w of ['技術サポート', '自社プロダクト', '技術書・講座', '/products/kujitenbin/']) expect(text).toContain(w);
+    for (const w of ['LearningMate', 'AI-Loop', 'AutoCrew', 'Yureru']) expect(text).not.toContain(w);
   });
 });
 

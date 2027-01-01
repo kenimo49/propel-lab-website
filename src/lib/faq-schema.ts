@@ -20,6 +20,26 @@ const ja: QA[] = [
       '次の4つです。AI による業務の自動化（手作業で回している業務を、AI とスクリプトで自動で回るようにする）。コンテンツの宣伝戦略（記事、本、SNS のどこに何を出すかを、実測のデータをもとに決める）。LLMO（AI 検索に、会社や商品の情報が正しく出るようにする）。プロダクトの技術構成の相談（社内で使う業務システムか、一般の人向けのサービスかに合わせて助言する）。',
   },
   {
+    question: '小さな会社や個人事業でも相談できますか？',
+    answer:
+      'はい、相談できます。会社の規模は問いません。',
+  },
+  {
+    question: '助言だけですか、それとも作るところまで頼めますか？',
+    answer:
+      '助言だけでなく、開発まで頼めます。業務を自動で回す仕組みや、Web アプリの開発も受けています。',
+  },
+  {
+    question: 'オンラインで相談できますか？福岡以外からでも頼めますか？',
+    answer:
+      'オンラインで相談できます。福岡以外の地域からのご相談も受けています。',
+  },
+  {
+    question: 'LLMO の効果は、どうやって確かめますか？',
+    answer:
+      '始める前と後で比べます。AI 検索から来た人の数（Google アナリティクス）、検索での表示回数（Search Console）、ChatGPT などの AI 検索に質問したときに会社や商品がどう出るか、の3つを見ます。',
+  },
+  {
     question: 'LLMO とは何ですか？',
     answer:
       'LLMO（LLM Optimization）は、ChatGPT や Perplexity などの AI 検索に、会社や商品の情報が正しく出るようにする取り組みです。サイトの構成を整え、AI 向けに中身をまとめた公開ファイル（llms.txt など）を置きます。このサイトも同じやり方で作っています。',
@@ -46,6 +66,26 @@ const en: QA[] = [
     question: 'What can I ask for in technical support?',
     answer:
       'Four things. Automating work with AI (turning work done by hand into something that runs on its own with AI and scripts). Content promotion strategy (deciding what to publish where, across articles, books, and social media, based on measured data). LLMO (making sure AI search shows accurate information about your company and products). Technical architecture advice for products (advice that fits whether it is an internal business system or a service for the general public).',
+  },
+  {
+    question: 'Can small companies or sole proprietors ask for help?',
+    answer:
+      'Yes. We take consultations regardless of company size.',
+  },
+  {
+    question: 'Do you only give advice, or can you also build things?',
+    answer:
+      'We also handle development, not just advice. This includes systems that run work automatically and web app development.',
+  },
+  {
+    question: 'Can I consult online? Can you work with clients outside Fukuoka?',
+    answer:
+      'Yes, consultations can be held online, and we work with clients outside Fukuoka as well.',
+  },
+  {
+    question: 'How do you check the effect of LLMO?',
+    answer:
+      'We compare before and after. We look at three things: the number of visitors coming from AI search (Google Analytics), how often the site appears in search (Search Console), and how your company and products show up when we ask AI search such as ChatGPT.',
   },
   {
     question: 'What is LLMO?',

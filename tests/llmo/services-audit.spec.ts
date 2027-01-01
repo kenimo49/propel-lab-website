@@ -86,9 +86,11 @@ test.describe('/llmo-audit 診断LP', () => {
 });
 
 test.describe('サービス導線', () => {
-  test('ヘッダーに「サービス・教材」ナビがある', async ({ page }) => {
+  // 2027-01 のトップ作り直しでヘッダーのナビは「本・講座 / アプリ / メディア / 会社概要 / お問い合わせ」になった。
+  // /services/ への導線はフッターに残している。
+  test('フッターに「サービス・教材」ナビがある', async ({ page }) => {
     await page.goto(url('/'));
-    const nav = page.locator('header a[href$="/services/"]').first();
+    const nav = page.locator('footer a[href$="/services/"]').first();
     await expect(nav).toHaveText('サービス・教材');
   });
 

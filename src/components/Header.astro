@@ -7,11 +7,10 @@ const { lang = 'ja' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
 const navItemsJa = [
-  { label: 'トップ', href: base },
-  { label: 'サービス・教材', href: `${base}services/` },
-  { label: '自社プロジェクト', href: `${base}products/` },
+  { label: '本・講座', href: `${base}#books` },
+  { label: 'アプリ', href: `${base}#apps` },
+  { label: 'メディア', href: `${base}#media` },
   { label: '会社概要', href: `${base}company/` },
-  { label: 'メンバー', href: `${base}members/` },
   { label: 'お問い合わせ', href: `${base}#contact` },
 ];
 
@@ -28,18 +27,18 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
 const ariaLabel = lang === 'en' ? 'Menu' : 'メニュー';
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md border-b border-charcoal/5">
+<header class="fixed top-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-md border-b border-line">
   <div class="mx-auto max-w-7xl px-6 lg:px-12 py-4 flex items-center justify-between">
     <a href={lang === 'en' ? `${base}en/` : import.meta.env.BASE_URL} class="flex items-center gap-3 group">
       <img
         src={`${base}images/propel-lab-logo-header.png`}
         alt="Propel-Lab"
-        class="h-8 w-auto opacity-90 group-hover:opacity-100 transition-opacity"
+        class="h-9 w-auto"
       />
     </a>
     <button
       id="menu-toggle"
-      class="text-charcoal md:hidden"
+      class="text-ink md:hidden"
       aria-label={ariaLabel}
       aria-controls="mobile-menu"
       aria-expanded="false"
@@ -52,7 +51,7 @@ const ariaLabel = lang === 'en' ? 'Menu' : 'メニュー';
       {navItems.map((item) => (
         <a
           href={item.href}
-          class="text-sm tracking-wide text-mid hover:text-charcoal transition-colors duration-300 font-mono"
+          class="text-[13px] tracking-wide text-ink hover:text-jade-text transition-colors duration-300"
         >
           {item.label}
         </a>
@@ -61,19 +60,19 @@ const ariaLabel = lang === 'en' ? 'Menu' : 'メニュー';
         href={altLangHref}
         hreflang={lang === 'en' ? 'ja' : 'en'}
         lang={lang === 'en' ? 'ja' : 'en'}
-        class="text-xs text-dim hover:text-charcoal transition-colors duration-300 font-mono ml-2 border border-charcoal/15 rounded px-2.5 py-1 hover:border-charcoal/30"
+        class="text-xs text-muted hover:text-ink transition-colors duration-300 font-mono ml-2 border border-line rounded-sm px-2.5 py-1 hover:border-muted"
       >
         {altLangLabel}
       </a>
     </nav>
   </div>
   <!-- Mobile menu -->
-  <nav id="mobile-menu" class="hidden md:hidden bg-cream/95 backdrop-blur-md border-t border-charcoal/5">
+  <nav id="mobile-menu" class="hidden md:hidden bg-paper border-t border-line">
     <div class="px-6 py-3 flex flex-col gap-1">
       {navItems.map((item) => (
         <a
           href={item.href}
-          class="text-sm text-mid hover:text-charcoal py-2.5 transition-colors font-mono tracking-wide"
+          class="text-sm text-ink hover:text-jade-text py-2.5 transition-colors tracking-wide"
         >
           {item.label}
         </a>
@@ -82,9 +81,9 @@ const ariaLabel = lang === 'en' ? 'Menu' : 'メニュー';
         href={altLangHref}
         hreflang={lang === 'en' ? 'ja' : 'en'}
         lang={lang === 'en' ? 'ja' : 'en'}
-        class="text-xs text-dim hover:text-charcoal py-2.5 transition-colors font-mono"
+        class="text-xs text-muted hover:text-ink py-2.5 transition-colors font-mono"
       >
-        🌐 {altLangLabel}
+        {altLangLabel}
       </a>
     </div>
   </nav>

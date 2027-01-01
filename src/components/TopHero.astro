@@ -1,0 +1,51 @@
+---
+/**
+ * トップのヒーロー。見出し・説明文と、本の表紙が棚の線に並ぶ印。
+ * 書名・Kindle URL は kenimoto.dev の src/content/books/ja/*.md (title / kindle_url) から写したもの。
+ */
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+const shelf = [
+  { file: 'harness-engineering-guide.jpg', title: 'ハーネス・エンジニアリング', kindle: 'https://www.amazon.co.jp/dp/B0GF8VGSPC', w: 400, h: 560 },
+  { file: 'claude-code-mastery.jpg', title: '実践Claude Code', kindle: 'https://www.amazon.co.jp/dp/B0GPSVW3BJ', w: 400, h: 560 },
+  { file: 'knowledge-graph-practical-guide.jpg', title: 'ナレッジグラフ活用大全', kindle: 'https://www.amazon.co.jp/dp/B0GX465PG7', w: 400, h: 560 },
+  { file: 'mcp-security-impress.jpg', title: 'MCP実践セキュリティ', kindle: 'https://www.amazon.co.jp/dp/B0HM85RXKL', w: 400, h: 565 },
+  { file: 'context-engineering.jpg', title: 'LLMを「嘘つき」から「専門家」に変える技術', kindle: 'https://www.amazon.co.jp/dp/B0GHNC29MF', w: 400, h: 560 },
+  { file: 'engineer-it-quotes.jpg', title: 'エンジニアリング100の言葉', kindle: 'https://www.amazon.co.jp/dp/B0GXR5Q6NW', w: 400, h: 640 },
+  { file: 'ai-slop-escape-guide.jpg', title: 'なぜAI生成UIは全部青いのか', kindle: 'https://www.amazon.co.jp/dp/B0GNCNLK9K', w: 400, h: 560 },
+  { file: 'llmo.jpg', title: 'LLMO実践ガイド', kindle: 'https://www.amazon.co.jp/dp/B0GQ4XPBMJ', w: 400, h: 560 },
+];
+
+// 背の高さを少しずつ変えて、棚に並んだ本に見せる (試作の nth-child と同じ並び)
+const heights = ['lg:h-[190px]', 'lg:h-[190px]', 'lg:h-[170px]', 'lg:h-[205px]', 'lg:h-[190px]', 'lg:h-[170px]', 'lg:h-[190px]', 'lg:h-[205px]'];
+const mdHeights = ['md:h-[150px]', 'md:h-[150px]', 'md:h-[135px]', 'md:h-[160px]', 'md:h-[150px]', 'md:h-[135px]', 'md:h-[150px]', 'md:h-[160px]'];
+---
+
+<section class="bg-paper pt-32 lg:pt-40">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <p class="font-mono text-xs tracking-[0.08em] text-brick">PROPEL-LAB LLC — FUKUOKA</p>
+    <h1 style="font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif" class="mt-[18px] mb-[22px] text-[clamp(34px,5.4vw,64px)] leading-[1.35] font-bold text-ink tracking-normal">本を書き、<br />本から道具をつくる。</h1>
+    <p class="max-w-[640px] text-[17px] leading-[2] text-ink">
+      エンジニア向けの技術書と講座をつくり、本で扱ったことを Web アプリにして、メディアで使われ方を確かめています。福岡の小さな会社です。
+    </p>
+
+    <div class="mt-14 flex items-end gap-[14px] overflow-x-auto border-b-[6px] border-ink">
+      {shelf.map((book, i) => (
+        <a href={book.kindle} target="_blank" rel="noopener noreferrer" class="shrink-0 block transition-transform duration-200 hover:-translate-y-1" title={book.title}>
+          <img
+            src={`${base}images/books/${book.file}`}
+            alt={book.title}
+            width={book.w}
+            height={book.h}
+            loading={i < 4 ? 'eager' : 'lazy'}
+            class={`h-[120px] ${mdHeights[i]} ${heights[i]} w-auto max-w-none shadow-[2px_2px_0_var(--color-line)]`}
+          />
+        </a>
+      ))}
+    </div>
+    <div class="mt-[10px] flex justify-between gap-4 font-mono text-xs tracking-[0.08em] text-muted">
+      <span>KINDLE 39 TITLES / 4 LANGUAGES</span>
+      <a href="https://kenimoto.dev/ja/books/" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-jade-text transition-colors">すべての本 →</a>
+    </div>
+  </div>
+</section>

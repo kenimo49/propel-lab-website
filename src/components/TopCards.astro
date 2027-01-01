@@ -1,0 +1,35 @@
+---
+/**
+ * トップの画像カード3枚の並び (本番の画面を撮った画像 + 名前 + 一言)。
+ */
+import type { TopCard } from './TopSection.astro';
+
+interface Props {
+  cards: TopCard[];
+}
+
+const { cards } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<div class="grid gap-5 sm:grid-cols-3">
+  {cards.map((card) => (
+    <a
+      href={card.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group block bg-surface border border-line hover:border-muted transition-colors"
+    >
+      <img
+        src={`${base}images/${card.image}`}
+        alt={card.alt}
+        loading="lazy"
+        class={`block w-full aspect-video object-cover ${card.position === 'center' ? 'object-center' : 'object-top'}`}
+      />
+      <div class="px-4 py-[14px] text-sm text-ink">
+        <span class="group-hover:underline underline-offset-4">{card.name}</span>
+        <small class="mt-1 block text-xs text-muted">{card.caption}</small>
+      </div>
+    </a>
+  ))}
+</div>

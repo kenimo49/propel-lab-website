@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import TopHero from '../components/TopHero.astro';
 import TopSection from '../components/TopSection.astro';
 import type { TopCard } from '../components/TopSection.astro';
+import TopCards from '../components/TopCards.astro';
+import TopShelf from '../components/TopShelf.astro';
 import TopLoop from '../components/TopLoop.astro';
 import Profile from '../components/Profile.astro';
 
@@ -14,14 +16,15 @@ import { services } from '../data/services';
 import { serviceSchemas, llmoAuditServiceSchema } from '../lib/schemas';
 import { faqSchemaJa } from '../lib/faq-schema';
 
-// 01 本・講座: 書名・Kindle URL は kenimoto.dev の src/content/books/ja/*.md から
-const bookCards: TopCard[] = [
-  { name: 'ハーネス・エンジニアリング', caption: 'Kindle', href: 'https://www.amazon.co.jp/dp/B0GF8VGSPC', image: 'book-harness-engineering-ja.png', alt: 'ハーネス・エンジニアリングの表紙', position: 'center' },
-  { name: '実践Claude Code', caption: 'Kindle', href: 'https://www.amazon.co.jp/dp/B0GPSVW3BJ', image: 'book-claude-code-ja.jpg', alt: '実践Claude Codeの表紙', position: 'center' },
-  { name: 'ナレッジグラフ活用大全', caption: 'Kindle', href: 'https://www.amazon.co.jp/dp/B0GX465PG7', image: 'book-knowledge-graph-ja.jpg', alt: 'ナレッジグラフ活用大全の表紙', position: 'center' },
+// 01 技術サポート: 中身だけを書く (実績の数字・顧客名・効果の約束は書かない)
+const supportItems = [
+  { title: 'AI による業務の自動化', body: '手作業で回している業務を、AI とスクリプトで自動で回る形にします。' },
+  { title: 'コンテンツの宣伝戦略', body: '記事・本・SNS で何をどこに出すかを、実測のデータをもとに決めます。' },
+  { title: 'LLMO（AI 検索への最適化）', body: 'ChatGPT や Perplexity などの AI 検索に、サイトの情報が正しく拾われるようにします。' },
+  { title: 'プロダクトの技術構成の相談', body: 'プロダクトの話を聞いて、企業向け（エンプラ）と個人向け（toC）それぞれに合う技術構成を助言します。' },
 ];
 
-// 02・03: 名前と URL は services.ts から引く (説明の短い言い方だけここで持つ)
+// 02 自社プロダクト: 名前と URL は services.ts から引く (説明の短い言い方だけここで持つ)
 function fromServices(id: string, image: string, caption: string): TopCard {
   const s = services.find((x) => x.id === id);
   if (!s || !s.external_url) throw new Error(`services.ts に ${id} の external_url がありません`);
@@ -42,8 +45,8 @@ const mediaCards: TopCard[] = [
 ---
 
 <Layout
-  title="合同会社Propel-Lab — 本を書き、本から道具をつくる"
-  description="合同会社Propel-Labは福岡の小さな会社です。エンジニア向けの技術書と講座をつくり（Kindle 39冊・4言語）、本で扱ったことを Web アプリにし、メディアで使われ方を確かめています。"
+  title="合同会社Propel-Lab — AI で、仕事の仕組みをつくる"
+  description="合同会社Propel-Labは福岡の会社です。AI による業務の自動化、LLMO、プロダクトの技術構成の相談などの技術サポートと、自社の Web アプリ・メディアの開発と運用、技術書・講座の執筆をしています。"
   hasEnglishVersion
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify([
@@ -54,29 +57,45 @@ const mediaCards: TopCard[] = [
   <Header />
   <main>
     <TopHero />
-    <section class="bg-paper pt-24 pb-24">
+    <section class="bg-paper pt-16 pb-24">
       <div class="mx-auto max-w-7xl px-6 lg:px-12">
         <TopSection
-          id="books"
+          id="support"
           num="01"
-          title="本・講座"
-          lead="Claude Code、ハーネスエンジニアリング、ナレッジグラフなど、実際に試して確かめたことを本にしています。日本語・英語・ポルトガル語・スペイン語で出しています。"
-          cards={bookCards}
-        />
+          title="技術サポート"
+          lead="AI を使った業務の仕組みづくりと、プロダクトの技術の相談を受けています。"
+        >
+          <ul class="grid gap-5 sm:grid-cols-2">
+            {supportItems.map((item) => (
+              <li class="bg-surface border border-line px-6 py-5">
+                <h3 style="font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif" class="text-[17px] leading-snug font-bold text-ink tracking-normal">{item.title}</h3>
+                <p class="mt-2 text-sm leading-[1.9] text-ink [word-break:auto-phrase]">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6">
+            <a href="#contact" class="text-sm text-jade-text underline-offset-4 hover:underline">相談する →</a>
+          </p>
+        </TopSection>
         <TopSection
-          id="apps"
+          id="products"
           num="02"
-          title="自社<br />Web アプリ"
-          lead="本のテーマから生まれた、無料で使える道具です。"
-          cards={appCards}
-        />
+          title='自社<br class="hidden md:inline" />プロダクト'
+          lead="自社で作って運用しているプロダクトです。技術サポートで扱う仕組みは、まずここで試しています。"
+        >
+          <h3 style="font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif" class="mb-3 text-sm font-bold text-ink tracking-normal">Web アプリ</h3>
+          <TopCards cards={appCards} />
+          <h3 style="font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif" class="mt-10 mb-3 text-sm font-bold text-ink tracking-normal">AI で運用しているメディア</h3>
+          <TopCards cards={mediaCards} />
+        </TopSection>
         <TopSection
-          id="media"
+          id="books"
           num="03"
-          title="メディア"
-          lead="記事の企画から公開までを AI で回しているメディアです。本と道具の読まれ方を確かめる場でもあります。"
-          cards={mediaCards}
-        />
+          title="技術書・講座"
+          lead="Claude Code、ハーネスエンジニアリング、ナレッジグラフなど、実際に試して確かめたことを本にしています。日本語・英語・ポルトガル語・スペイン語で出しています。"
+        >
+          <TopShelf />
+        </TopSection>
       </div>
     </section>
     <TopLoop />

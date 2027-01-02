@@ -1,5 +1,5 @@
 ---
-title: よくある質問 — 合同会社 Propel-Lab
+title: よくある質問 — 合同会社Propel-Lab
 ---
 
 # よくある質問（FAQ）

@@ -1,5 +1,5 @@
 export const company = {
-  name: '合同会社 Propel-Lab',
+  name: '合同会社Propel-Lab',
   nameKana: 'プロペルラボ',
   nameEn: 'Propel-Lab LLC',
   address: '福岡県福岡市中央区天神4丁目6-28 天神ファーストビル7階',

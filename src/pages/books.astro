@@ -21,7 +21,7 @@ const pageSchema = {
   '@type': 'CollectionPage',
   '@id': `${pageUrl}#page`,
   url: pageUrl,
-  name: '技術書・講座 — 合同会社 Propel-Lab',
+  name: '技術書・講座 — 合同会社Propel-Lab',
   description,
   publisher: { '@id': 'https://propel-lab.co.jp/#org' },
   mainEntity: {
@@ -45,7 +45,7 @@ const pageSchema = {
 const recent = [...books].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 5);
 ---
 
-<Layout title="技術書・講座 — 合同会社 Propel-Lab" description={description}>
+<Layout title="技術書・講座 — 合同会社Propel-Lab" description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   <Header />
   <main class="bg-paper">

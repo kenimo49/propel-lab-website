@@ -7,7 +7,7 @@ AI検索における可視性・引用性の構造監査。1ドメイン・¥98,
 
 - 申込ページ: https://propel-lab.co.jp/llmo-audit/
 - サンプルレポート（PDF・16ページ）: https://propel-lab.co.jp/files/llmo-audit-sample-legacydram.pdf
-- 提供: 合同会社 Propel-Lab（info@propel-lab.co.jp）
+- 提供: 合同会社Propel-Lab（info@propel-lab.co.jp）
 
 ## 診断内容（範囲固定）
 

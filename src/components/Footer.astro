@@ -139,6 +139,8 @@ const altLangHref = lang === 'en' ? base : `${base}en/`;
       <div class="flex items-center gap-4 flex-wrap justify-center">
         {lang === 'ja' && (
           <>
+            <a href={`${base}legal/privacy/`} class="text-[11px] font-mono text-paper/60 hover:text-ink transition-colors tracking-wider">プライバシーポリシー</a>
+            <span class="text-line">·</span>
             <a href={`${base}legal/specified-commercial/`} class="text-[11px] font-mono text-paper/60 hover:text-ink transition-colors tracking-wider">特定商取引法に基づく表記</a>
             <span class="text-line">·</span>
           </>

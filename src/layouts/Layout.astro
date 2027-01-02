@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalURL.href} />
-        <meta property="og:site_name" content={lang === 'en' ? 'Propel-Lab LLC' : '合同会社 Propel-Lab'} />
+        <meta property="og:site_name" content={lang === 'en' ? 'Propel-Lab LLC' : '合同会社Propel-Lab'} />
         <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ja_JP'} />
         <meta property="og:locale:alternate" content={lang === 'en' ? 'ja_JP' : 'en_US'} />
         <meta property="og:image" content={`${Astro.site}${base.slice(1)}images/${ogImage}`} />
@@ -77,8 +77,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": "https://propel-lab.co.jp/#org",
-        "name": lang === 'en' ? "Propel-Lab LLC" : "合同会社 Propel-Lab",
-        "alternateName": lang === 'en' ? ["合同会社 Propel-Lab", "プロペルラボ"] : ["Propel-Lab LLC", "プロペルラボ"],
+        "name": lang === 'en' ? "Propel-Lab LLC" : "合同会社Propel-Lab",
+        "alternateName": lang === 'en' ? ["合同会社Propel-Lab", "プロペルラボ"] : ["Propel-Lab LLC", "プロペルラボ"],
         "url": "https://propel-lab.co.jp/",
         "email": "info@propel-lab.co.jp",
         "logo": "https://propel-lab.co.jp/images/og-image.jpg",
@@ -99,7 +99,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         "@context": "https://schema.org",
         "@type": "WebSite",
         "@id": "https://propel-lab.co.jp/#website",
-        "name": lang === 'en' ? "Propel-Lab LLC" : "合同会社 Propel-Lab",
+        "name": lang === 'en' ? "Propel-Lab LLC" : "合同会社Propel-Lab",
         "url": "https://propel-lab.co.jp/",
         "inLanguage": ["ja", "en"],
         "publisher": { "@id": "https://propel-lab.co.jp/#org" }

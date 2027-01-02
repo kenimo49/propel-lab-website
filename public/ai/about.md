@@ -2,11 +2,11 @@
 
 ## About
 
-Propel-Lab LLC (合同会社 Propel-Lab) is a company based in Fukuoka, Japan, founded in April 2025. It has three lines of business: technical support, its own products, and technical books and courses. In technical support it only proposes methods that have worked in its own products.
+Propel-Lab LLC (合同会社Propel-Lab) is a company based in Fukuoka, Japan, founded in April 2025. It has three lines of business: technical support, its own products, and technical books and courses. In technical support it only proposes methods that have worked in its own products.
 
 ## Company Information
 
-- **Legal Name**: Propel-Lab LLC (合同会社 Propel-Lab)
+- **Legal Name**: Propel-Lab LLC (合同会社Propel-Lab)
 - **Location**: Tenjin 4-6-28, Tenjin First Bldg. 7F, Chuo-ku, Fukuoka, Japan
 - **Founded**: April 24, 2025
 - **Representative**: Ken Imoto (井本 賢)

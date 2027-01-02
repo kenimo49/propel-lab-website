@@ -16,7 +16,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <Layout
-  title={`${member.name}｜メンバー — 合同会社 Propel-Lab`}
+  title={`${member.name}｜メンバー — 合同会社Propel-Lab`}
   description={`${member.role} ${member.name}。${member.summary}`}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
@@ -24,7 +24,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     "@type": "ProfilePage",
     "@id": `${pageUrl}#page`,
     "url": pageUrl,
-    "name": `${member.name} — 合同会社 Propel-Lab`,
+    "name": `${member.name} — 合同会社Propel-Lab`,
     "mainEntity": { "@id": "https://propel-lab.co.jp/#founder" },
     "about": { "@id": "https://propel-lab.co.jp/#founder" },
   })} />

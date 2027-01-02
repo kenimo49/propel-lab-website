@@ -78,6 +78,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         "@type": "Organization",
         "@id": "https://propel-lab.co.jp/#org",
         "name": lang === 'en' ? "Propel-Lab LLC" : "合同会社Propel-Lab",
+        "legalName": "合同会社Propel-Lab",
         "alternateName": lang === 'en' ? ["合同会社Propel-Lab", "プロペルラボ"] : ["Propel-Lab LLC", "プロペルラボ"],
         "url": "https://propel-lab.co.jp/",
         "email": "info@propel-lab.co.jp",
@@ -137,7 +138,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-16FQPBK8YG');
+      // 本番のドメインでだけ送る (開発・プレビューの閲覧で数字を汚さない)
+      if (location.hostname === 'propel-lab.co.jp') gtag('config', 'G-16FQPBK8YG');
     </script>
 
     <!-- Contact / outbound click tracking (key events: contact_click, audit_apply) -->

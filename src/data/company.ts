@@ -8,6 +8,7 @@ export const company = {
   representativeEn: 'ken imoto',
   founded: '2025年4月24日',
   capital: '50万円',
+  corporateNumber: '8290003016692',
   email: 'info@propel-lab.co.jp',
   url: 'https://propel-lab.co.jp/',
   mission: 'AI で、仕事の仕組みをつくる',

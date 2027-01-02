@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { company } from '../../data/company';
+
+// 下書き (2027-01-02)。【要確認】の所は ken の確認が済むまで公開しない
+/** 最終更新日。このページの記載を変えたら更新する */
+const updated = '2027年1月2日';
+const optOutUrl = 'https://tools.google.com/dlpage/gaoptout';
+
+const sections = [
+  {
+    h: 'お問い合わせ (メール)',
+    items: [
+      '受け取るもの: お名前、会社名、メールアドレス、お問い合わせの内容',
+      '使い道: 返信、ご依頼の検討とご提供',
+    ],
+  },
+  {
+    h: 'LLMO 診断・PDF 教材のお申し込みとお支払い',
+    items: [
+      '受け取るもの: お名前、会社名、メールアドレス、請求先、診断するサイトの URL',
+      '使い道: サービスのご提供、請求と領収書の発行、ご連絡',
+      'クレジットカードの情報は決済サービスの Stripe が扱い、当社は受け取りません',
+    ],
+  },
+  {
+    h: 'アクセスの計測 (Google アナリティクス)',
+    items: [
+      '送り先: Google LLC',
+      '送るもの: 開いたページ、参照元、ブラウザと端末の情報、Cookie (_ga)',
+      '使い道: どのページが読まれているかを見て、サイトを直すため',
+    ],
+  },
+  {
+    h: '文字の読み込み (Google Fonts)',
+    items: [
+      '送り先: Google LLC',
+      'ページの文字を表示するため、フォントを Google から読み込みます。その際、IP アドレスとブラウザの情報が Google に送られます',
+    ],
+  },
+];
+---
+
+<Layout
+  title="プライバシーポリシー — 合同会社Propel-Lab"
+  description="合同会社Propel-Labが受け取る個人情報と使い道、外部に送る情報、開示などのご請求の窓口。"
+  noindex={false}
+>
+  <Header />
+  <main class="pt-24 pb-20 bg-cream">
+    <div class="mx-auto max-w-3xl px-6 lg:px-8 text-gray-800">
+      <h1 class="text-3xl md:text-4xl font-bold text-navy mb-2">プライバシーポリシー</h1>
+      <p class="text-sm text-gray-500 mb-10">最終更新: {updated}</p>
+
+      <p class="leading-relaxed mb-10">
+        {company.name} (以下「当社」) が受け取る個人情報と、その使い道、このサイトから外部に送る情報を書きます。
+        法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。
+      </p>
+
+      {sections.map((s) => (
+        <section class="mb-10">
+          <h2 class="text-xl font-bold text-navy mb-3">{s.h}</h2>
+          <ul class="list-disc pl-6 space-y-1 leading-relaxed">{s.items.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      ))}
+      <p class="-mt-6 mb-10 leading-relaxed">
+        Google アナリティクスは、<a class="text-accent hover:underline" href={optOutUrl}>Google アナリティクス オプトアウト アドオン</a>をブラウザに入れると送られなくなります。
+      </p>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold text-navy mb-3">委託先</h2>
+        <p class="leading-relaxed">メールの送受信に Google (Google Workspace)、決済に Stripe を使います。【要確認: ほかに個人情報を預けているサービス (会計・請求書など) があれば足す】</p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold text-navy mb-3">安全管理のために講じている措置</h2>
+        <p class="leading-relaxed">【要確認: 実際に行っていることだけを書く。例: 個人情報を扱うアカウントは2段階認証を使う、扱える人を代表社員に限る】</p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold text-navy mb-3">開示・訂正・利用停止などのご請求</h2>
+        <p class="leading-relaxed">
+          ご本人の個人情報の開示、訂正・追加・削除、利用の停止・消去、第三者への提供の停止をご希望のときは、下のメールアドレスへご連絡ください。ご本人であることを確かめたうえで、遅滞なく対応します。
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-bold text-navy mb-3">事業者とお問い合わせ先</h2>
+        <dl class="space-y-2 leading-relaxed">
+          <div><dt class="inline font-semibold">名称: </dt><dd class="inline">{company.name}</dd></div>
+          <div><dt class="inline font-semibold">所在地: </dt><dd class="inline">{company.address}</dd></div>
+          <div><dt class="inline font-semibold">代表者: </dt><dd class="inline">代表社員 {company.representative}</dd></div>
+          <div><dt class="inline font-semibold">窓口: </dt><dd class="inline"><a class="text-accent hover:underline" href={`mailto:${company.email}`}>{company.email}</a> (個人情報の取り扱いについての苦情もこちらへ)</dd></div>
+        </dl>
+      </section>
+
+      <p class="text-sm text-gray-500">このポリシーを変えたときは、このページの最終更新日を改めます。</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
